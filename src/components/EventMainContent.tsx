@@ -160,21 +160,6 @@ export function EventMainContent({
         </div>
       </section>
 
-      {/* About this event */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
-        <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FFF1F0] text-[#EE5D50] border border-[#FCA5A5]">
-          {EVENT_DETAILS.tag}
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#1E293B]">
-          About the Speak Life Fundraiser
-        </h2>
-        <div className="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-          {EVENT_DETAILS.aboutText.map((p, idx) => (
-            <p key={idx}>{p}</p>
-          ))}
-        </div>
-      </section>
-
       {/* Impact Rewards Cards from Screenshot 4 */}
       <RewardsSection onSelect={onOpenTicketModal} />
 
