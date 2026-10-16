@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   MapPin,
@@ -29,6 +29,7 @@ import {
 import { TicketModal } from "@/components/TicketModal";
 import { SpeakerModal } from "@/components/SpeakerModal";
 import { Button } from "@/components/ui/button";
+import { isCheckoutReturn } from "@/integrations/payments";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -70,9 +71,40 @@ function Index() {
   const [copiedShare, setCopiedShare] = useState(false);
 
   const handleOpenTicketModal = (ticketId?: string) => {
-    setSelectedTicketId(ticketId || null);
+    if (ticketId && typeof window !== "undefined") {
+      const ticket = TICKETS.find((t) => t.id === ticketId);
+      if (ticket) {
+        try {
+          localStorage.setItem(
+            "vibe.checkout.selection.v1",
+            JSON.stringify({ items: [{ priceId: ticket.priceId, quantity: 1 }] }),
+          );
+        } catch {
+          /* ignore storage errors */
+        }
+      }
+    }
+    setSelectedTicketId(ticketId ?? null);
     setTicketModalOpen(true);
   };
+
+  // Reopen the checkout modal after a redirect payment so the block can finish.
+  useEffect(() => {
+    if (!isCheckoutReturn()) return;
+    try {
+      const raw = localStorage.getItem("vibe.checkout.selection.v1");
+      if (raw) {
+        const priceId = JSON.parse(raw)?.items?.[0]?.priceId;
+        if (priceId) {
+          const ticket = TICKETS.find((t) => t.priceId === priceId);
+          if (ticket) setSelectedTicketId(ticket.id);
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+    setTicketModalOpen(true);
+  }, []);
 
   const handleShare = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {

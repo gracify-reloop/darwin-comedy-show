@@ -8,6 +8,7 @@ export interface Speaker {
 
 export interface TicketType {
   id: string;
+  priceId: string;
   name: string;
   session: "early" | "late";
   sessionTime: string;
@@ -64,6 +65,7 @@ export const SCHEDULE_SESSIONS = [
 export const TICKETS: TicketType[] = [
   {
     id: "std-early",
+    priceId: "6aa737f8b365711d709fe4ba",
     name: "Standard (6:30pm)",
     session: "early",
     sessionTime: "6:30 PM – 8:00 PM",
@@ -78,6 +80,7 @@ export const TICKETS: TicketType[] = [
   },
   {
     id: "std-late",
+    priceId: "6ac881ee757ce9908113651e",
     name: "Standard (8:00pm)",
     session: "late",
     sessionTime: "8:30 PM – 10:00 PM",
@@ -93,6 +96,7 @@ export const TICKETS: TicketType[] = [
   },
   {
     id: "vip-early",
+    priceId: "6aa73828928c5715aa478152",
     name: "VIP (6:30pm)",
     session: "early",
     sessionTime: "6:30 PM – 8:00 PM",
@@ -110,6 +114,7 @@ export const TICKETS: TicketType[] = [
   },
   {
     id: "vip-late",
+    priceId: "6ac8820b3418badd94157dbb",
     name: "VIP (8:00pm)",
     session: "late",
     sessionTime: "8:30 PM – 10:00 PM",
