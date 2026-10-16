@@ -1,20 +1,34 @@
-import { Clock, MapPin, Lock } from "lucide-react";
+import { type Dispatch, type SetStateAction } from "react";
+import { Clock, Lock, Pencil } from "lucide-react";
 import { formatAUD, type OrderLine, type ScheduleSession, type Contact } from "@/lib/checkout";
+import { DetailsStep } from "@/components/ticket-modal/DetailsStep";
 
 interface ReviewStepProps {
   session: ScheduleSession;
   lines: OrderLine[];
   subtotal: number;
   contact: Contact;
+  setContact: Dispatch<SetStateAction<Contact>>;
+  showErrors: boolean;
+  errors: Partial<Record<keyof Contact, string>>;
 }
 
-export function ReviewStep({ session, lines, subtotal, contact }: ReviewStepProps) {
+export function ReviewStep({
+  session,
+  lines,
+  subtotal,
+  contact,
+  setContact,
+  showErrors,
+  errors,
+}: ReviewStepProps) {
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         Review your order
       </p>
 
+      {/* Order summary */}
       <div className="rounded-xl border border-border bg-secondary/30 p-4 space-y-3">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Clock className="w-4 h-4 text-primary" />
@@ -44,22 +58,21 @@ export function ReviewStep({ session, lines, subtotal, contact }: ReviewStepProp
         </div>
       </div>
 
-      {/* Attendee confirmation */}
-      <div className="rounded-xl border border-border/70 bg-background/60 p-4 space-y-1.5 text-xs">
-        <div className="flex items-start gap-2 text-muted-foreground">
-          <MapPin className="w-3.5 h-3.5 text-primary mt-0.5 shrink-0" />
-          <div className="text-foreground/90">
-            <div className="font-medium">{contact.name || "—"}</div>
-            <div>{contact.email || "—"}</div>
-            {contact.phone && <div>{contact.phone}</div>}
-            {contact.line1 && (
-              <div className="text-muted-foreground">
-                {contact.line1}, {contact.city}, {contact.state} {contact.postcode},{" "}
-                {contact.country}
-              </div>
-            )}
-          </div>
+      {/* Editable contact information — auto-filled from the Details step */}
+      <div className="rounded-xl border border-border/70 bg-background/60 p-4">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
+          <Pencil className="w-3.5 h-3.5 text-primary" />
+          <span>
+            Contact information is pre-filled from your details &mdash; edit anything below if it
+            needs updating.
+          </span>
         </div>
+        <DetailsStep
+          contact={contact}
+          setContact={setContact}
+          showErrors={showErrors}
+          errors={errors}
+        />
       </div>
 
       <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground rounded-xl border border-dashed border-border/70 bg-secondary/20 p-3">

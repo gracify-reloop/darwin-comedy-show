@@ -183,6 +183,10 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
       return;
     }
     if (step === 4) {
+      const e = validateContact(contact);
+      setErrors(e);
+      setShowErrors(true);
+      if (Object.keys(e).length > 0) return;
       advance(5);
       return;
     }
@@ -225,7 +229,15 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
             />
           )}
           {step === 4 && session && (
-            <ReviewStep session={session} lines={lines} subtotal={subtotal} contact={contact} />
+            <ReviewStep
+              session={session}
+              lines={lines}
+              subtotal={subtotal}
+              contact={contact}
+              setContact={setContact}
+              showErrors={showErrors}
+              errors={errors}
+            />
           )}
           {step === 5 && session && <PaymentStep selectionKey={selectionKey} />}
         </div>
