@@ -10,7 +10,9 @@ interface ShowStepProps {
 export function ShowStep({ show, onPick }: ShowStepProps) {
   return (
     <div className="space-y-3.5">
-      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Select Session</p>
+      <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+        Select Session
+      </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         {SCHEDULE_SESSIONS.map((s) => {
           const selected = show === (s.id as ShowId);
@@ -22,7 +24,7 @@ export function ShowStep({ show, onPick }: ShowStepProps) {
               className={`relative text-left p-4 rounded-2xl border transition-all cursor-pointer ${
                 selected
                   ? "border-[#EE5D50] bg-[#FFF1F0] ring-2 ring-[#EE5D50]/20 shadow-sm"
-                  : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs"
+                  : "border-slate-300 bg-white hover:border-slate-400 hover:shadow-xs"
               }`}
             >
               {selected && (
@@ -34,9 +36,11 @@ export function ShowStep({ show, onPick }: ShowStepProps) {
                 <Clock className="w-4 h-4 text-[#EE5D50] shrink-0" />
                 <h4 className="font-extrabold text-[#1E293B] text-base">{s.title}</h4>
               </div>
-              <p className="text-xs font-semibold text-slate-700 mt-1">{s.time}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{s.doors}</p>
-              <p className="text-xs text-slate-500 mt-2 leading-relaxed">{s.description}</p>
+              <p className="text-xs font-bold text-slate-800 mt-1">{s.time}</p>
+              <p className="text-xs font-semibold text-slate-700 mt-0.5">{s.doors}</p>
+              <p className="text-xs font-medium text-slate-700 mt-2 leading-relaxed">
+                {s.description}
+              </p>
             </button>
           );
         })}

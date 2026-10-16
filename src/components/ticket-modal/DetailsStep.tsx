@@ -24,7 +24,7 @@ export function DetailsStep({ contact, setContact, showErrors, errors }: Details
             Your Details &amp; Contact Information
           </h3>
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs font-medium text-slate-700">
           Enter your name and email to receive your tickets and event updates.
         </p>
       </div>
@@ -64,7 +64,7 @@ export function DetailsStep({ contact, setContact, showErrors, errors }: Details
 
       <div>
         <label className="text-xs font-bold text-slate-700 block mb-1.5">
-          Mobile Phone <span className="text-slate-400 font-normal">(optional)</span>
+          Mobile Phone <span className="text-slate-600 font-medium">(optional)</span>
         </label>
         <input
           type="tel"

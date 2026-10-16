@@ -24,32 +24,36 @@ export function ReviewStep({
 }: ReviewStepProps) {
   return (
     <div className="space-y-5">
-      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Review Your Order</p>
+      <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+        Review Your Order
+      </p>
 
       {/* Order summary card matching screenshot palette */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3.5 shadow-xs">
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+      <div className="rounded-2xl border border-slate-300 bg-white p-5 space-y-3.5 shadow-xs">
+        <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
           <Clock className="w-4 h-4 text-[#EE5D50]" />
           <span>
             {session.title} · {session.time} · {session.doors}
           </span>
         </div>
-        <div className="border-t border-slate-100 pt-3.5 space-y-2.5">
+        <div className="border-t border-slate-200 pt-3.5 space-y-2.5">
           {lines.map((l) => (
             <div key={l.name} className="flex items-center justify-between text-sm">
               <div className="min-w-0">
-                <span className="font-bold text-[#1E293B]">{l.name}</span>
-                <span className="text-slate-500"> × {l.qty}</span>
+                <span className="font-extrabold text-[#1E293B]">{l.name}</span>
+                <span className="text-slate-700 font-semibold"> × {l.qty}</span>
               </div>
               <span className="font-extrabold text-[#1E293B] tabular-nums">
                 {formatAUD(l.price * l.qty)}
               </span>
             </div>
           ))}
-          {lines.length === 0 && <p className="text-sm text-slate-500">No tickets selected.</p>}
+          {lines.length === 0 && (
+            <p className="text-sm font-medium text-slate-700">No tickets selected.</p>
+          )}
         </div>
-        <div className="border-t border-slate-100 pt-3.5 flex items-center justify-between">
-          <span className="text-sm font-bold text-slate-700">Total due</span>
+        <div className="border-t border-slate-200 pt-3.5 flex items-center justify-between">
+          <span className="text-sm font-extrabold text-slate-800">Total due</span>
           <span className="text-2xl font-black text-[#EE5D50] tabular-nums tracking-tight">
             {formatAUD(subtotal)}
           </span>
@@ -57,8 +61,8 @@ export function ReviewStep({
       </div>
 
       {/* Editable contact information card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <div className="flex items-center gap-2 text-xs text-slate-500 mb-4 pb-3 border-b border-slate-100">
+      <div className="rounded-2xl border border-slate-300 bg-white p-5 shadow-xs">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-700 mb-4 pb-3 border-b border-slate-200">
           <Pencil className="w-3.5 h-3.5 text-[#EE5D50]" />
           <span>
             Pre-filled from your details &mdash; edit directly below if anything needs updating.
@@ -72,7 +76,7 @@ export function ReviewStep({
         />
       </div>
 
-      <div className="flex items-center justify-center gap-2 text-xs text-slate-500 rounded-xl border border-dashed border-slate-300 bg-white/60 p-3">
+      <div className="flex items-center justify-center gap-2 text-xs font-medium text-slate-700 rounded-xl border border-dashed border-slate-300 bg-white/80 p-3">
         <Lock className="w-3.5 h-3.5 text-[#EE5D50] shrink-0" />
         <span>Need to adjust your tickets? Click any step above to edit. Payment is next.</span>
       </div>

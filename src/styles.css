@@ -123,6 +123,24 @@
   border-top: 0 !important;
 }
 
+/* Ensure form labels and text inside checkout have strong readable contrast and >= 12px font */
+.ghl-payment-checkout label,
+.ghl-payment-checkout .ghl-payment-checkout__label {
+  color: #1e293b !important;
+  font-size: 0.8125rem !important; /* 13px */
+  font-weight: 700 !important;
+}
+
+.ghl-payment-checkout input,
+.ghl-payment-checkout select {
+  font-size: 0.875rem !important; /* 14px */
+  color: #0f172a !important;
+}
+
+.ghl-payment-checkout ::placeholder {
+  color: #64748b !important; /* darker readable slate */
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

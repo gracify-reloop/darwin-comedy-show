@@ -16,9 +16,11 @@ export function TicketsStep({ show, qty, setTierQty }: TicketsStepProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Select Tickets</p>
+        <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+          Select Tickets
+        </p>
         {session && (
-          <span className="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
+          <span className="text-xs font-bold text-slate-800 bg-white border border-slate-300 px-2.5 py-0.5 rounded-full">
             {session.title}
           </span>
         )}
@@ -37,7 +39,7 @@ export function TicketsStep({ show, qty, setTierQty }: TicketsStepProps) {
               className={`rounded-2xl border p-4.5 transition-all flex flex-col justify-between ${
                 selectedTier
                   ? "border-[#EE5D50] bg-[#FFF1F0] ring-2 ring-[#EE5D50]/20 shadow-sm"
-                  : "border-slate-200 bg-white hover:border-slate-300"
+                  : "border-slate-300 bg-white hover:border-slate-400"
               }`}
             >
               <div>
@@ -46,12 +48,12 @@ export function TicketsStep({ show, qty, setTierQty }: TicketsStepProps) {
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <h4 className="font-extrabold text-[#1E293B] text-base">{t.name}</h4>
                       {t.badge && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF1F0] text-[#EE5D50] border border-[#FCA5A5]">
+                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFF1F0] text-[#EE5D50] border border-[#FCA5A5]">
                           {t.badge}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-500 mt-0.5">{t.sessionTime}</p>
+                    <p className="text-xs font-semibold text-slate-700 mt-0.5">{t.sessionTime}</p>
                   </div>
                   {selectedTier && (
                     <span className="w-5 h-5 rounded-full bg-[#EE5D50] text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -64,13 +66,16 @@ export function TicketsStep({ show, qty, setTierQty }: TicketsStepProps) {
                   <div className="text-2xl font-extrabold text-[#1E293B] tracking-tight">
                     {formatAUD(t.price)}
                   </div>
-                  <div className="text-[11px] text-slate-500 font-medium">per ticket</div>
+                  <div className="text-xs text-slate-700 font-bold">per ticket</div>
                 </div>
 
                 {t.features.length > 0 && (
-                  <ul className="mt-3 space-y-1.5 pt-2.5 border-t border-slate-100">
+                  <ul className="mt-3 space-y-1.5 pt-2.5 border-t border-slate-200">
                     {t.features.map((f) => (
-                      <li key={f} className="flex items-start gap-1.5 text-xs text-slate-600">
+                      <li
+                        key={f}
+                        className="flex items-start gap-1.5 text-xs font-semibold text-slate-700"
+                      >
                         <Check className="w-3.5 h-3.5 text-[#EE5D50] mt-0.5 shrink-0" />
                         <span>{f}</span>
                       </li>
@@ -79,26 +84,26 @@ export function TicketsStep({ show, qty, setTierQty }: TicketsStepProps) {
                 )}
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                <span className="text-xs font-semibold text-slate-600">Quantity</span>
+              <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3">
+                <span className="text-xs font-bold text-slate-800">Quantity</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setTierQty(tier, count - 1)}
                     disabled={count === 0}
-                    className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                    className="w-8 h-8 rounded-lg border border-slate-300 bg-white flex items-center justify-center text-slate-800 hover:bg-slate-50 hover:border-slate-400 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
                     aria-label={`Decrease ${t.name}`}
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
-                  <span className="w-7 text-center font-bold text-[#1E293B] tabular-nums text-sm">
+                  <span className="w-7 text-center font-extrabold text-[#1E293B] tabular-nums text-sm">
                     {count}
                   </span>
                   <button
                     type="button"
                     onClick={() => setTierQty(tier, count + 1)}
                     disabled={count >= 99}
-                    className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                    className="w-8 h-8 rounded-lg border border-slate-300 bg-white flex items-center justify-center text-slate-800 hover:bg-slate-50 hover:border-slate-400 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
                     aria-label={`Increase ${t.name}`}
                   >
                     <Plus className="w-3.5 h-3.5" />
