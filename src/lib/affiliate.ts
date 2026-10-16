@@ -63,12 +63,9 @@ export function trackLead(contact: { name: string; email: string }): void {
   const lastName = parts.slice(1).join(" ");
 
   try {
-    am.trackLead(
-      { firstName, lastName, email: contact.email.trim() },
-      () => {
-        /* lead captured */
-      },
-    );
+    am.trackLead({ firstName, lastName, email: contact.email.trim() }, () => {
+      /* lead captured */
+    });
   } catch {
     /* tracking failures must never block checkout */
   }
