@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Calendar, MapPin, Clock, Ticket, Sparkles, Heart } from "lucide-react";
 import { EVENT_DETAILS, TICKETS, type Speaker } from "@/lib/event-data";
 import { TicketModal } from "@/components/TicketModal";
+import { DonationModal } from "@/components/DonationModal";
 import { SpeakerModal } from "@/components/SpeakerModal";
 import { Button } from "@/components/ui/button";
 import { isCheckoutReturn } from "@/integrations/payments";
@@ -42,6 +43,7 @@ export const Route = createFileRoute("/2026-speak-life-comedy-fundraiser")({
 
 function Index() {
   const [ticketModalOpen, setTicketModalOpen] = useState(false);
+  const [donationModalOpen, setDonationModalOpen] = useState(false);
   const [selectedTicketId, setSelectedTicketId] = useState<string | null>(null);
   const [activeSpeaker, setActiveSpeaker] = useState<Speaker | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -92,7 +94,7 @@ function Index() {
             </button>
             <button
               type="button"
-              onClick={() => handleOpenTicketModal()}
+              onClick={() => setDonationModalOpen(true)}
               className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 py-2.5 rounded-full bg-[#EE5D50] hover:bg-[#E34A3C] text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-sm transition cursor-pointer"
             >
               <Heart className="w-4 h-4 fill-white" />
@@ -306,6 +308,7 @@ function Index() {
         onClose={() => setTicketModalOpen(false)}
         initialTicketId={selectedTicketId}
       />
+      <DonationModal isOpen={donationModalOpen} onClose={() => setDonationModalOpen(false)} />
       <SpeakerModal speaker={activeSpeaker} onClose={() => setActiveSpeaker(null)} />
     </div>
   );
