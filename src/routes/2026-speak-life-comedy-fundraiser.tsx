@@ -103,50 +103,53 @@ function Index() {
       </header>
 
       {/* Hero Section — bold coral-on-navy with framed comedian lineup */}
-      <section className="relative overflow-hidden bg-[#18263D] min-h-[520px] lg:min-h-[620px] xl:min-h-[660px] flex items-center">
-        {/* Framed comedians image: anchored to the right with generous padding */}
-        <div className="absolute inset-y-0 right-0 hidden sm:block sm:w-[58%] md:w-[54%] lg:w-[50%] xl:w-[46%] pointer-events-none select-none flex items-center justify-end pr-8 md:pr-10 lg:pr-14">
-          <div className="relative w-full h-[78%] my-auto rounded-3xl overflow-hidden border-4 border-white/15 shadow-2xl ring-1 ring-black/30">
-            <img
-              src="https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg"
-              alt="Speak Life Comedy Fundraiser Lineup"
-              aria-hidden="true"
-              className="w-full h-full object-cover object-bottom"
-            />
-          </div>
-        </div>
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20 pt-8 pb-8">
-          <div className="max-w-xl lg:max-w-2xl space-y-6 text-center lg:text-left">
-            {/* Badge pill */}
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EE5D50]/10 border border-[#EE5D50]/20 text-[#EE5D50] font-extrabold text-xs uppercase tracking-wider backdrop-blur-sm">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>Speak Life Appeal</span>
-            </span>
-
-            {/* Headline */}
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.08] drop-shadow-lg">
-              LAUGH. GIVE. <br />
-              <span className="text-gradient-coral font-black">SPEAK LIFE</span> <br />
-              OVER DARWIN
-            </h1>
-
-            {/* Subline */}
-            <p className="text-lg sm:text-xl md:text-2xl font-bold text-white/90 leading-snug max-w-xl mx-auto lg:mx-0 drop-shadow-md">
-              Join top Australian comedians for a night of 100% clean comedy, non-stop joy, and
-              purpose to raise funds for Darwin's 97 Seven Careline &amp; Speak Life Appeal.
-            </p>
-
-            {/* Event-detail pills */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EE5D50] text-white font-extrabold text-xs uppercase tracking-wide shadow-md">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>Sat 21 Nov · 6:30PM &amp; 8:30PM</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 text-white font-extrabold text-xs uppercase tracking-wide drop-shadow">
+      <section className="relative overflow-hidden bg-[#18263D]">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20 pt-8 pb-8 lg:py-0 flex flex-col lg:flex-row lg:items-stretch lg:min-h-[520px] xl:min-h-[560px]">
+          {/* Left: badge + headline + subline + event pills */}
+          <div className="lg:flex-1 flex lg:items-center lg:px-10 lg:py-14">
+            <div className="max-w-xl lg:max-w-2xl space-y-6 text-center lg:text-left w-full">
+              {/* Badge pill */}
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EE5D50]/10 border border-[#EE5D50]/20 text-[#EE5D50] font-extrabold text-xs uppercase tracking-wider backdrop-blur-sm">
                 <MapPin className="w-3.5 h-3.5" />
-                <span>Darwin Baptist Church</span>
+                <span>Speak Life Appeal</span>
               </span>
+
+              {/* Headline */}
+              <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.08] drop-shadow-lg">
+                LAUGH. GIVE. <br />
+                <span className="text-gradient-coral font-black">SPEAK LIFE</span> <br />
+                OVER DARWIN
+              </h1>
+
+              {/* Subline */}
+              <p className="text-lg sm:text-xl md:text-2xl font-bold text-white/90 leading-snug max-w-xl mx-auto lg:mx-0 drop-shadow-md">
+                Join top Australian comedians for a night of 100% clean comedy, non-stop joy, and
+                purpose to raise funds for Darwin's 97 Seven Careline &amp; Speak Life Appeal.
+              </p>
+
+              {/* Event-detail pills */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EE5D50] text-white font-extrabold text-xs uppercase tracking-wide shadow-md">
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>Sat 21 Nov · 6:30PM &amp; 8:30PM</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 text-white font-extrabold text-xs uppercase tracking-wide drop-shadow">
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>Darwin Baptist Church</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: framed comedians image — matches left column height via items-stretch */}
+          <div className="hidden lg:flex flex-1 items-stretch py-14 pr-10 pl-6">
+            <div className="relative w-full rounded-3xl overflow-hidden border-4 border-white/15 shadow-2xl ring-1 ring-black/30">
+              <img
+                src="https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg"
+                alt="Speak Life Comedy Fundraiser Lineup"
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover object-bottom"
+              />
             </div>
           </div>
         </div>
