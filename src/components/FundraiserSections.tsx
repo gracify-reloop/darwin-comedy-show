@@ -119,20 +119,6 @@ export function SupporterTicker() {
 export function RewardsSection({ onSelect }: { onSelect: (id?: string) => void }) {
   return (
     <section className="space-y-4">
-      <div className="text-center space-y-1">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FFF1F0] text-[#EE5D50] border border-[#FCA5A5]">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>COMMUNITY GIVING REWARDS</span>
-        </div>
-        <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#1E293B]">
-          Give More. <span className="text-[#EE5D50]">Impact More.</span>
-        </h3>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
-          Every dollar raised unlocks real hope. The more we raise together, the more life we speak
-          over Darwin.
-        </p>
-      </div>
-
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
         <div className="rounded-3xl p-5 bg-white border border-slate-200 border-t-4 border-t-[#EE5D50] shadow-sm flex flex-col justify-between">
           <div className="space-y-3">
