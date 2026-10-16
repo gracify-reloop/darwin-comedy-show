@@ -100,12 +100,12 @@ export function EventMainContent({
             </div>
           </div>
 
-          <div className="md:col-span-5">
-            <div className="relative rounded-2xl overflow-hidden p-2 bg-[#FEF9E7] border border-[#FDE68A] shadow-inner">
+          <div className="md:col-span-5 flex justify-center">
+            <div className="relative rounded-2xl overflow-hidden p-2 bg-[#18263D] border border-slate-200/80 shadow-md max-w-sm w-full">
               <img
-                src="https://vibe.filesafe.space/1792120337530491806/attachments/48f07c76-e94e-47fe-aa19-067cd9ab11eb.png"
-                alt="Two friends walking and laughing in Darwin"
-                className="w-full h-auto rounded-xl object-cover shadow-sm aspect-[4/3]"
+                src="https://vibe.filesafe.space/1792120337530491806/attachments/f2fe8d24-f068-4820-92d7-11b5372a1dba.jpg"
+                alt="Speak Life Comedy Fundraiser Comedians"
+                className="w-full h-auto rounded-xl object-cover shadow-sm"
               />
             </div>
           </div>
