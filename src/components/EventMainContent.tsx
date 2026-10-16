@@ -38,7 +38,7 @@ export function EventMainContent({
               WHY WE LAUGH &amp; GIVE
             </span>
             <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#EE5D50] tracking-tight mt-1">
-              WHY PARTICIPATE IN SPEAK LIFE?
+              Speak Life Comedy Fundraiser
             </h2>
           </div>
           <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FFF1F0] border border-[#FCA5A5]/60 text-center shrink-0">
@@ -62,18 +62,13 @@ export function EventMainContent({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-7 space-y-3.5 text-sm sm:text-base text-slate-600 leading-relaxed">
             <p>
-              By grabbing tickets to the Speak Life Comedy Fundraiser, you'll be making a real
-              difference for the people in Darwin falling through the gaps: isolated, struggling,
-              and disconnected.
+              A night of non-stop laughter, joy, and purpose in Darwin! Join top-tier national
+              comedians for a 100% clean comedy show raising funds for Darwin's 97 Seven Speak Life
+              Appeal. Two shows, pick your time.
             </p>
             <p>
-              Connection matters for everyone. But in a city like Darwin, distance, shift work, and
-              isolation mean many people never walk into a church or pick up the phone. That's why
-              97 Seven exists on the airwaves, day and night.
-            </p>
-            <p className="font-semibold text-slate-800">
-              Every ticket keeps the Careline open, puts a card of hope into someone's hands, and
-              speaks life over Darwin on air.
+              There is an early show at 6:30pm for those who need an early bed time and an 8:30pm
+              late show for the night owls.
             </p>
 
             <div className="pt-2">
