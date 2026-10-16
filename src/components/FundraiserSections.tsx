@@ -1,4 +1,4 @@
-import { Sparkles, Gift, Trophy, Award, Search } from "lucide-react";
+import { Sparkles, Trophy, Search } from "lucide-react";
 import { useState } from "react";
 
 export const SUPPORTER_TICKER = [
@@ -113,104 +113,6 @@ export function SupporterTicker() {
         </div>
       </div>
     </div>
-  );
-}
-
-export function RewardsSection({ onSelect }: { onSelect: (id?: string) => void }) {
-  return (
-    <section className="space-y-4">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-        <div className="rounded-3xl p-5 bg-white border border-slate-200 border-t-4 border-t-[#EE5D50] shadow-sm flex flex-col justify-between">
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#EE5D50] text-white flex items-center justify-center font-bold shadow-xs">
-                <Gift className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-[10px] font-bold uppercase text-slate-400">GIFT TICKET</div>
-                <div className="text-lg font-black text-[#1E293B]">$35.00</div>
-              </div>
-            </div>
-            <h4 className="font-bold text-sm text-[#1E293B]">1x Standard Seat</h4>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Fund an evening of uplifting comedy and hope for a local community member or
-              volunteer.
-            </p>
-          </div>
-          <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>SEAT SPONSOR</span>
-            <button
-              type="button"
-              onClick={() => onSelect("std-early")}
-              className="text-[#EE5D50] hover:underline cursor-pointer"
-            >
-              Gift &rsaquo;
-            </button>
-          </div>
-        </div>
-
-        <div className="rounded-3xl p-5 bg-[#FEF9E7] border-2 border-[#FEBA20] shadow-sm flex flex-col justify-between relative">
-          <div className="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#FEBA20] text-[#1E293B]">
-            MOST POPULAR
-          </div>
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#FEBA20] text-[#1E293B] flex items-center justify-center font-bold shadow-xs">
-                <Trophy className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-[10px] font-bold uppercase text-slate-500">DOUBLE IMPACT</div>
-                <div className="text-lg font-black text-[#1E293B]">$97.70</div>
-              </div>
-            </div>
-            <h4 className="font-bold text-sm text-[#1E293B]">2× VIP Comedy Tickets</h4>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              The campaign frequency number. Includes 2x priority reserved seats and post-show Meet
-              &amp; Greet.
-            </p>
-          </div>
-          <div className="pt-4 border-t border-[#FDE68A] flex items-center justify-between text-xs font-bold text-slate-600">
-            <span>97.7 SUPPORTER</span>
-            <button
-              type="button"
-              onClick={() => onSelect("vip-early")}
-              className="text-[#1E293B] font-extrabold hover:underline cursor-pointer"
-            >
-              Select &rsaquo;
-            </button>
-          </div>
-        </div>
-
-        <div className="rounded-3xl p-5 bg-white border border-slate-200 border-t-4 border-t-[#1E293B] shadow-sm flex flex-col justify-between">
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1E293B] text-white flex items-center justify-center font-bold shadow-xs">
-                <Award className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-[10px] font-bold uppercase text-slate-400">ANNUAL SUPPORT</div>
-                <div className="text-lg font-black text-[#1E293B]">$365</div>
-              </div>
-            </div>
-            <h4 className="font-bold text-sm text-[#1E293B]">A Year of Life</h4>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              A dollar a day for a year of life. Funds 365 days of radio airwaves and prayer
-              support.
-            </p>
-          </div>
-          <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>CHAMPION</span>
-            <button
-              type="button"
-              onClick={() => onSelect()}
-              className="text-[#EE5D50] hover:underline cursor-pointer"
-            >
-              Support &rsaquo;
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 

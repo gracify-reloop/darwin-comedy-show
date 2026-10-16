@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { EVENT_DETAILS, SCHEDULE_SESSIONS, SPEAKERS, FAQS, type Speaker } from "@/lib/event-data";
-import { RewardsSection, LeaderboardSection, STORIES } from "@/components/FundraiserSections";
+import { LeaderboardSection, STORIES } from "@/components/FundraiserSections";
 import { ChevronLeft } from "lucide-react";
 import { useState } from "react";
 
@@ -159,9 +159,6 @@ export function EventMainContent({
           </div>
         </div>
       </section>
-
-      {/* Impact Rewards Cards from Screenshot 4 */}
-      <RewardsSection onSelect={onOpenTicketModal} />
 
       {/* Top Fundraiser Leaderboard from Screenshot 5 */}
       <LeaderboardSection />
