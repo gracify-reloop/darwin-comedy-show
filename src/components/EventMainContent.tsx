@@ -7,11 +7,29 @@ import {
   Mail,
   Globe,
   Sparkles,
+  HelpCircle,
+  Crown,
+  Heart,
+  Users,
+  Ticket as TicketIcon,
+  Search,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { EVENT_DETAILS, SCHEDULE_SESSIONS, SPEAKERS, FAQS, type Speaker } from "@/lib/event-data";
 import { STORIES } from "@/components/FundraiserSections";
 import { ChevronLeft } from "lucide-react";
 import { useState } from "react";
+
+// Icon & badge mapping suited to each FAQ question (fixed-length, always has at least one entry)
+const FAQ_ICON_MAP = [
+  { icon: Clock, badge: "Schedule", badgeBg: "bg-[#EE5D50]" },
+  { icon: Crown, badge: "VIP", badgeBg: "bg-[#FEBA20]" },
+  { icon: Sparkles, badge: "Family", badgeBg: "bg-[#1E293B]" },
+  { icon: Heart, badge: "Cause", badgeBg: "bg-[#EE5D50]" },
+  { icon: Users, badge: "Groups", badgeBg: "bg-[#1E293B]" },
+  { icon: TicketIcon, badge: "Passes", badgeBg: "bg-[#FEBA20]" },
+] as const;
 
 interface EventMainContentProps {
   onOpenTicketModal: (ticketId?: string) => void;
@@ -306,31 +324,67 @@ export function EventMainContent({
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
-        <h2 className="text-2xl font-black text-[#1E293B] tracking-tight">
-          Frequently Asked Questions
-        </h2>
-        <div className="space-y-2.5">
+      {/* FAQs styled with dark navy card, category pill, search & icon cards matching screenshot */}
+      <section className="rounded-3xl bg-[#152238] text-white p-6 sm:p-8 shadow-xl space-y-6">
+        <div className="text-center space-y-1">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-white/90 border border-white/20">
+            <HelpCircle className="w-3.5 h-3.5 text-[#FEBA20]" />
+            <span>GOT QUESTIONS? WE'VE GOT ANSWERS</span>
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+            Everything you need to know about tickets, showtimes, VIP perks, and supporting Darwin's
+            97 Seven.
+          </p>
+        </div>
+
+        <div className="space-y-3 pt-2">
           {FAQS.map((faq, idx) => {
             const isOpen = openFaqIndex === idx;
+            const meta = FAQ_ICON_MAP[idx % FAQ_ICON_MAP.length]!;
+            const IconComponent = meta.icon;
+
             return (
               <div
                 key={idx}
-                className="rounded-2xl border border-slate-200 bg-[#FCF9F6] overflow-hidden transition"
+                className="rounded-2xl bg-white text-slate-800 shadow-sm overflow-hidden transition-all duration-200"
               >
                 <button
                   type="button"
                   onClick={() => onToggleFaq(idx)}
-                  className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 text-sm font-bold text-slate-800 hover:text-[#EE5D50] transition cursor-pointer"
+                  className="w-full text-left p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 hover:bg-slate-50/80 transition cursor-pointer"
                 >
-                  <span>{faq.question}</span>
-                  <span className="text-[#EE5D50] text-xl font-bold shrink-0">
-                    {isOpen ? "−" : "+"}
-                  </span>
+                  <div
+                    className={`w-11 h-11 rounded-full ${meta.badgeBg} text-white font-extrabold flex items-center justify-center shrink-0 shadow-xs`}
+                  >
+                    <IconComponent className="w-5 h-5" />
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="font-bold text-sm sm:text-base text-[#1E293B] leading-snug">
+                      {faq.question}
+                    </div>
+                    <div className="w-full bg-slate-100 rounded-full h-1.5 mt-1.5 overflow-hidden">
+                      <div
+                        className="bg-[#EE5D50] h-1.5 rounded-full transition-all duration-300"
+                        style={{ width: isOpen ? "100%" : "38%" }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0 text-slate-600 transition">
+                    {isOpen ? (
+                      <ChevronUp className="w-4 h-4 text-[#EE5D50]" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4" />
+                    )}
+                  </div>
                 </button>
+
                 {isOpen && (
-                  <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                  <div className="px-5 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
                     {faq.answer}
                   </div>
                 )}
