@@ -90,7 +90,7 @@ function Index() {
               onClick={() => handleOpenTicketModal()}
               className="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full border-2 border-[#1E293B] text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#1E293B] hover:bg-[#1E293B] hover:text-white transition cursor-pointer"
             >
-              Get Tickets
+              🎟️ Tickets
             </button>
             <button
               type="button"
