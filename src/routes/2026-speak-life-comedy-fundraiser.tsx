@@ -148,26 +148,6 @@ function Index() {
                 <span>Darwin Baptist Church</span>
               </span>
             </div>
-
-            {/* Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <button
-                type="button"
-                onClick={() => handleOpenTicketModal()}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#EE5D50] hover:bg-[#E34A3C] text-white font-black text-base px-8 py-7 rounded-xl shadow-xl hover:scale-105 transition-all cursor-pointer"
-              >
-                <Ticket className="w-5 h-5" />
-                <span>Get Tickets Now &rsaquo;</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleOpenTicketModal()}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border-2 border-white bg-white/10 backdrop-blur-sm hover:bg-white hover:text-[#152238] text-white font-black text-base px-8 py-7 rounded-xl shadow-md hover:scale-105 transition-all cursor-pointer"
-              >
-                <Heart className="w-5 h-5 text-[#EE5D50] fill-[#EE5D50]" />
-                <span>Donate &rsaquo;</span>
-              </button>
-            </div>
           </div>
         </div>
       </section>
