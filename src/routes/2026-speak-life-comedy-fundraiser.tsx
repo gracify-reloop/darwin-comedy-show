@@ -6,7 +6,6 @@ import { TicketModal } from "@/components/TicketModal";
 import { SpeakerModal } from "@/components/SpeakerModal";
 import { Button } from "@/components/ui/button";
 import { isCheckoutReturn } from "@/integrations/payments";
-import { SupporterTicker } from "@/components/FundraiserSections";
 import { EventMainContent } from "@/components/EventMainContent";
 
 export const Route = createFileRoute("/2026-speak-life-comedy-fundraiser")({
@@ -174,8 +173,6 @@ function Index() {
             </div>
           </div>
         </div>
-
-        <SupporterTicker />
       </section>
 
       {/* Main Content Layout: Two-Column Event Page */}
