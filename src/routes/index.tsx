@@ -6,15 +6,11 @@ import {
   Share2,
   Clock,
   ChevronRight,
-  Plus,
-  Minus,
   Check,
   Ticket,
   ExternalLink,
   Mail,
   Globe,
-  HelpCircle,
-  Users,
   Sparkles,
 } from "lucide-react";
 import {
@@ -24,7 +20,6 @@ import {
   SPEAKERS,
   FAQS,
   type Speaker,
-  type TicketType,
 } from "@/lib/event-data";
 import { TicketModal } from "@/components/TicketModal";
 import { SpeakerModal } from "@/components/SpeakerModal";
@@ -71,19 +66,6 @@ function Index() {
   const [copiedShare, setCopiedShare] = useState(false);
 
   const handleOpenTicketModal = (ticketId?: string) => {
-    if (ticketId && typeof window !== "undefined") {
-      const ticket = TICKETS.find((t) => t.id === ticketId);
-      if (ticket) {
-        try {
-          localStorage.setItem(
-            "vibe.checkout.selection.v1",
-            JSON.stringify({ items: [{ priceId: ticket.priceId, quantity: 1 }] }),
-          );
-        } catch {
-          /* ignore storage errors */
-        }
-      }
-    }
     setSelectedTicketId(ticketId ?? null);
     setTicketModalOpen(true);
   };
@@ -91,18 +73,6 @@ function Index() {
   // Reopen the checkout modal after a redirect payment so the block can finish.
   useEffect(() => {
     if (!isCheckoutReturn()) return;
-    try {
-      const raw = localStorage.getItem("vibe.checkout.selection.v1");
-      if (raw) {
-        const priceId = JSON.parse(raw)?.items?.[0]?.priceId;
-        if (priceId) {
-          const ticket = TICKETS.find((t) => t.priceId === priceId);
-          if (ticket) setSelectedTicketId(ticket.id);
-        }
-      }
-    } catch {
-      /* ignore */
-    }
     setTicketModalOpen(true);
   }, []);
 
