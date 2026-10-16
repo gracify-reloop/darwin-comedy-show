@@ -103,21 +103,21 @@ function Index() {
       </header>
 
       {/* Hero Section — bold coral-on-navy with cutout comedian lineup seamlessly blending into navy */}
-      <section className="relative overflow-hidden bg-[#18263D] min-h-[500px] lg:min-h-[560px] flex items-center">
-        {/* Comedians image container: anchored to the right half with 4:3 framing that preserves the four comedian cutouts perfectly without pushing left into text */}
-        <div className="absolute inset-y-0 right-0 w-full sm:w-[70%] lg:w-[50%] xl:w-[48%] pointer-events-none select-none overflow-hidden flex items-end justify-end">
+      <section className="relative overflow-hidden bg-[#18263D] min-h-[520px] lg:min-h-[620px] xl:min-h-[660px] flex items-stretch">
+        {/* Comedians image container: anchored to right side and spans full section height */}
+        <div className="absolute inset-y-0 right-0 w-full sm:w-[65%] md:w-[58%] lg:w-[52%] xl:w-[50%] pointer-events-none select-none overflow-hidden flex items-stretch justify-end">
           <img
             src="https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg"
             alt="Speak Life Comedy Fundraiser Lineup"
             aria-hidden="true"
-            className="w-full h-full object-contain object-bottom sm:object-right-bottom"
+            className="w-full h-full object-cover object-bottom"
           />
-          {/* Subtle left blend from the image edge into section navy */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#18263D] via-[#18263D]/30 to-transparent lg:from-[#18263D] lg:via-[#18263D]/10 lg:to-transparent" />
+          {/* Left blend from image edge into section navy */}
+          <div className="absolute inset-y-0 left-0 w-24 sm:w-36 lg:w-44 bg-gradient-to-r from-[#18263D] to-transparent pointer-events-none" />
         </div>
 
         {/* Soft bottom vignette for cohesive transition into the next block */}
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#18263D] to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#18263D] via-[#18263D]/40 to-transparent pointer-events-none z-10" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20">
           <div className="max-w-xl lg:max-w-2xl space-y-6 text-center lg:text-left">
