@@ -26,12 +26,12 @@ export const Route = createFileRoute("/2026-speak-life-comedy-fundraiser")({
       {
         property: "og:image",
         content:
-          "https://vibe.filesafe.space/1792120337530491806/attachments/c58699e1-b9aa-46e5-8f1c-241ccb505e84.jpg",
+          "https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg",
       },
       {
         name: "twitter:image",
         content:
-          "https://vibe.filesafe.space/1792120337530491806/attachments/c58699e1-b9aa-46e5-8f1c-241ccb505e84.jpg",
+          "https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -104,16 +104,16 @@ function Index() {
 
       {/* Hero Section — bold coral-on-navy with cutout comedian lineup seamlessly blending into navy */}
       <section className="relative overflow-hidden bg-[#18263D] min-h-[500px] lg:min-h-[560px] flex items-center">
-        {/* Comedians image container: anchored to the right half; solid navy on left matches the section background */}
-        <div className="absolute inset-y-0 right-0 w-full lg:w-[60%] pointer-events-none select-none overflow-hidden flex items-end justify-end">
+        {/* Comedians image container: anchored to the right half with 4:3 framing that preserves the four comedian cutouts perfectly without pushing left into text */}
+        <div className="absolute inset-y-0 right-0 w-full sm:w-[70%] lg:w-[50%] xl:w-[48%] pointer-events-none select-none overflow-hidden flex items-end justify-end">
           <img
-            src="https://vibe.filesafe.space/1792120337530491806/attachments/c58699e1-b9aa-46e5-8f1c-241ccb505e84.jpg"
+            src="https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg"
             alt="Speak Life Comedy Fundraiser Lineup"
             aria-hidden="true"
-            className="w-full h-full object-cover object-right-bottom sm:object-[right_center]"
+            className="w-full h-full object-contain object-bottom sm:object-right-bottom"
           />
           {/* Subtle left blend from the image edge into section navy */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#18263D] via-[#18263D]/40 to-transparent lg:from-[#18263D] lg:via-[#18263D]/10 lg:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#18263D] via-[#18263D]/30 to-transparent lg:from-[#18263D] lg:via-[#18263D]/10 lg:to-transparent" />
         </div>
 
         {/* Soft bottom vignette for cohesive transition into the next block */}

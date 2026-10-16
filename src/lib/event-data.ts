@@ -37,7 +37,7 @@ export const EVENT_DETAILS = {
     logo: "https://assetsdrm.clientclub.net/images/events-management/gcs_crm-events-production/location/R3WWfPdPV5R9V55l4OmR/events-management/cover-images/2023dc54-20d8-4bb4-8978-74291a7738c6.png?fmt=webp&qlt=80&rsz=fit&wdt=160",
   },
   coverImage:
-    "https://vibe.filesafe.space/1792120337530491806/attachments/c58699e1-b9aa-46e5-8f1c-241ccb505e84.jpg",
+    "https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg",
   aboutText: [
     "A night of non-stop laughter, joy, and purpose in Darwin! Join top-tier national comedians for a 100% clean comedy show raising funds for Darwin's 97 Seven Speak Life Appeal. Two shows, pick your time.",
     "There is an early show at 6:30pm for those who need an early bed time and an 8:30pm late show for the night owls.",
