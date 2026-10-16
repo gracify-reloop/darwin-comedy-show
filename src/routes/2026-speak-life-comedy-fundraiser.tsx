@@ -27,12 +27,12 @@ export const Route = createFileRoute("/2026-speak-life-comedy-fundraiser")({
       {
         property: "og:image",
         content:
-          "https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg",
+          "https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg?v=20261016",
       },
       {
         name: "twitter:image",
         content:
-          "https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg",
+          "https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg?v=20261016",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
