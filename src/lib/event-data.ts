@@ -71,7 +71,7 @@ export const TICKETS: TicketType[] = [
     sessionTime: "6:30 PM – 8:00 PM",
     price: 35.0,
     formattedPrice: "A$35.00",
-    description: "General admission seating for the 6:30 PM Early Show.",
+    description: "",
     features: [
       "Full 90-minute clean comedy showcase",
       "General admission entry",
@@ -103,10 +103,9 @@ export const TICKETS: TicketType[] = [
     badge: "VIP Perks",
     price: 48.85,
     formattedPrice: "A$48.85",
-    description:
-      "Priority reserved seating near front + exclusive post-show Meet & Greet with all comedians.",
+    description: "Priority reserved seating + exclusive post-show Meet & Greet with comedians.",
     features: [
-      "Priority seating near the stage",
+      "Priority seating",
       "Exclusive Meet & Greet with all 4 performers",
       "Complimentary beverage",
       "Supports 97 Seven Appeal",
@@ -121,10 +120,9 @@ export const TICKETS: TicketType[] = [
     badge: "VIP Perks",
     price: 48.85,
     formattedPrice: "A$48.85",
-    description:
-      "Priority reserved seating near front + exclusive post-show Meet & Greet with all comedians.",
+    description: "Priority reserved seating + exclusive post-show Meet & Greet with comedians.",
     features: [
-      "Priority seating near the stage",
+      "Priority seating",
       "Exclusive Meet & Greet with all 4 performers",
       "Complimentary beverage",
       "Supports 97 Seven Appeal",

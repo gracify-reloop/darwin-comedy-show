@@ -15,15 +15,10 @@ export function TicketsStep({ show, qty, setTierQty }: TicketsStepProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Select tickets
         </p>
-        {session && (
-          <span className="text-xs text-muted-foreground">
-            {session.title} · {session.time}
-          </span>
-        )}
       </div>
 
       {[
@@ -50,9 +45,11 @@ export function TicketsStep({ show, qty, setTierQty }: TicketsStepProps) {
                   )}
                 </div>
                 <p className="text-xs text-muted-foreground mt-0.5">{t.sessionTime}</p>
-                <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-                  {t.description}
-                </p>
+                {t.description && (
+                  <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                    {t.description}
+                  </p>
+                )}
                 <ul className="mt-2.5 space-y-1">
                   {t.features.map((f) => (
                     <li key={f} className="flex items-start gap-1.5 text-xs text-muted-foreground">
