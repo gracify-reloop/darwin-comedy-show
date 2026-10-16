@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportVibeError } from "../lib/vibe-error-reporting";
+import { initAffiliate } from "../lib/affiliate";
 
 function NotFoundComponent() {
   return (
@@ -122,6 +123,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Boot the affiliate tracker once on the client. am.js loads async and
+  // exposes window.affiliateManager; lead capture fires from the ticket
+  // form's contact step (see src/lib/affiliate.ts).
+  useEffect(() => {
+    initAffiliate();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
