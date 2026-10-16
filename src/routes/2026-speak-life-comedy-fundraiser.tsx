@@ -104,6 +104,20 @@ function Index() {
 
       {/* Hero Section — bold coral-on-navy with framed comedian lineup */}
       <section className="relative overflow-hidden bg-[#18263D]">
+        {/* Tablet (md–lg): full-bleed background image with a dark overlay for text contrast */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hidden md:block lg:hidden pointer-events-none select-none"
+        >
+          <img
+            src="https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg"
+            alt=""
+            className="w-full h-full object-cover object-bottom"
+          />
+          <div className="absolute inset-0 bg-[#18263D]/65" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#18263D]/85 via-transparent to-[#18263D]/45" />
+        </div>
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20 pt-8 pb-8 lg:py-0 flex flex-col lg:flex-row lg:items-stretch lg:min-h-[520px] xl:min-h-[560px]">
           {/* Left: badge + headline + subline + event pills */}
           <div className="lg:flex-1 flex lg:items-center lg:px-10 lg:py-14">
@@ -126,6 +140,15 @@ function Index() {
                 Join top Australian comedians for a night of 100% clean comedy, non-stop joy, and
                 purpose to raise funds for Darwin's 97 Seven Careline &amp; Speak Life Appeal.
               </p>
+
+              {/* Mobile (< md): 80%-width inline image between the subline and the event pills */}
+              <div className="md:hidden flex justify-center pt-1">
+                <img
+                  src="https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg"
+                  alt="Speak Life Comedy Fundraiser Lineup"
+                  className="w-[80%] rounded-2xl shadow-lg border border-white/15"
+                />
+              </div>
 
               {/* Event-detail pills */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
