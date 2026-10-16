@@ -78,6 +78,7 @@ const postTrackingEvent = (
       version: "2021-07-28",
     },
     body,
+    keepalive: true,
   }).catch(() => {}); // Fire-and-forget — don't block form ux
 };
 

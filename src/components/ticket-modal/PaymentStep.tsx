@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ShieldCheck, HeartHandshake, Check, Ticket } from "lucide-react";
-import { PaymentCheckoutBlock } from "@/integrations/payments";
+import { PaymentCheckoutBlock, type CheckoutOrder } from "@/integrations/payments";
 import { inputClass } from "@/lib/checkout";
+import { trackLead } from "@/lib/affiliate";
 
 interface PaymentStepProps {
   selectionKey: string;
@@ -10,6 +11,16 @@ interface PaymentStepProps {
 export function PaymentStep({ selectionKey }: PaymentStepProps) {
   const [coupon, setCoupon] = useState("");
   const [applied, setApplied] = useState(false);
+
+  // Re-report the lead using the buyer's real Stripe email/name once the order
+  // is paid, so the server-side Stripe webhook can attribute the sale to the
+  // tracked affiliate lead by email. Fires after the built-in confirmation.
+  const handlePaid = (order: CheckoutOrder) => {
+    const buyer = order.buyer;
+    if (buyer?.email) {
+      trackLead({ name: buyer.name, email: buyer.email });
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -68,6 +79,7 @@ export function PaymentStep({ selectionKey }: PaymentStepProps) {
           <PaymentCheckoutBlock
             key={selectionKey}
             fields={{ address: "hidden", phone: "hidden" }}
+            onSuccess={handlePaid}
           />
         </div>
       </div>
