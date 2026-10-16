@@ -232,18 +232,18 @@ export function EventMainContent({
           </div>
 
           <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative aspect-[4/3] group shadow-inner">
-            <div
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-              style={{
-                backgroundImage: `url('https://www.google.com/maps/vt?pb=!1m5!1m4!1i15!2i28293!3i17525!4i256!2m3!1e0!2sm!3i799565400!2m3!1e2!2sspotlit!5i1!3m13!2sen-US!3sUS!5e289!12m5!1e68!2m2!1sset!2sRoadmap!4e2!12m3!1e37!2m1!1ssmartmaps!4e0!5m1!1e3!23i47083502!27m15!299174093m14!14m13!1m8!1m2!1y3224739896423582859!2y10715168315897825036!2s%2Fg%2F1tdg002x!4m2!1x4170644488!2x1308490509!15sgcid%3Abaptist_church!2b0!6b0!8b0!9b0&key=AIzaSyCmL18misQw9KdwqGaw3zHkitj8vG6QF2Y&token=14802')`,
-              }}
+            <iframe
+              src="https://www.openstreetmap.org/export/embed.html?bbox=130.8350%2C-12.4350%2C130.8600%2C-12.4120&layer=mapnik"
+              className="absolute inset-0 w-full h-full border-0"
+              title="Map of Darwin Baptist Church, Ludmilla NT"
+              loading="lazy"
             />
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
               <div className="w-9 h-9 rounded-full bg-[#EE5D50] border-2 border-white flex items-center justify-center shadow-lg animate-bounce">
                 <MapPin className="w-4 h-4 text-white" />
               </div>
             </div>
-            <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md rounded-xl p-2.5 border border-slate-200 flex items-center justify-between text-xs">
+            <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md rounded-xl p-2.5 border border-slate-200 flex items-center justify-between text-xs z-10">
               <div>
                 <div className="font-bold text-slate-800">Darwin Baptist Church</div>
                 <div className="text-slate-500 text-[11px]">Ludmilla, NT</div>
