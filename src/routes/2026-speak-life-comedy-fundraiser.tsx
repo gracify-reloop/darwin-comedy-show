@@ -96,7 +96,7 @@ function Index() {
               className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 py-2.5 rounded-full bg-[#EE5D50] hover:bg-[#E34A3C] text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-sm transition cursor-pointer"
             >
               <Heart className="w-4 h-4 fill-white" />
-              <span>Donate &amp; Tickets &rsaquo;</span>
+              <span>Donate ›</span>
             </button>
           </div>
         </div>
