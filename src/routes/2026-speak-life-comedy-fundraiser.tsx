@@ -144,10 +144,6 @@ function Index() {
                 <span>Sat 21 Nov · 6:30PM &amp; 8:30PM</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 text-white font-extrabold text-xs uppercase tracking-wide drop-shadow">
-                <Clock className="w-3.5 h-3.5" />
-                <span>Two Shows</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 text-white font-extrabold text-xs uppercase tracking-wide drop-shadow">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>Darwin Baptist Church</span>
               </span>
