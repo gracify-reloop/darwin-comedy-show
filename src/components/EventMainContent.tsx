@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { EVENT_DETAILS, SCHEDULE_SESSIONS, SPEAKERS, FAQS, type Speaker } from "@/lib/event-data";
-import { LeaderboardSection, STORIES } from "@/components/FundraiserSections";
+import { STORIES } from "@/components/FundraiserSections";
 import { ChevronLeft } from "lucide-react";
 import { useState } from "react";
 
@@ -159,9 +159,6 @@ export function EventMainContent({
           </div>
         </div>
       </section>
-
-      {/* Top Fundraiser Leaderboard from Screenshot 5 */}
-      <LeaderboardSection />
 
       {/* Comedians Section */}
       <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
