@@ -102,28 +102,19 @@ function Index() {
         </div>
       </header>
 
-      {/* Hero Section — bold coral-on-navy with cutout comedian lineup seamlessly blending into navy */}
-      <section className="relative overflow-hidden bg-[#18263D] min-h-[520px] lg:min-h-[620px] xl:min-h-[660px] flex items-stretch">
-        {/* Comedians image container: anchored to right side and spans full section height */}
-        <div className="absolute inset-y-0 right-0 w-full sm:w-[65%] md:w-[58%] lg:w-[52%] xl:w-[50%] pointer-events-none select-none overflow-hidden flex items-stretch justify-end">
-          <img
-            src="https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg"
-            alt="Speak Life Comedy Fundraiser Lineup"
-            aria-hidden="true"
-            className="w-full h-full object-cover object-bottom"
-          />
-          {/* Angled, gradual left blend — starts near the container's left edge (~50% of screen) and fades slowly */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(96deg, #18263D 0%, rgba(24,38,61,0.9) 14%, rgba(24,38,61,0.6) 34%, rgba(24,38,61,0.28) 58%, rgba(24,38,61,0.06) 82%, rgba(24,38,61,0) 100%)",
-            }}
-          />
+      {/* Hero Section — bold coral-on-navy with framed comedian lineup */}
+      <section className="relative overflow-hidden bg-[#18263D] min-h-[520px] lg:min-h-[620px] xl:min-h-[660px] flex items-center">
+        {/* Framed comedians image: anchored to the right with generous padding */}
+        <div className="absolute inset-y-0 right-0 hidden sm:block sm:w-[58%] md:w-[54%] lg:w-[50%] xl:w-[46%] pointer-events-none select-none flex items-center justify-end pr-8 md:pr-10 lg:pr-14">
+          <div className="relative w-full h-[78%] my-auto rounded-3xl overflow-hidden border-4 border-white/15 shadow-2xl ring-1 ring-black/30">
+            <img
+              src="https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg"
+              alt="Speak Life Comedy Fundraiser Lineup"
+              aria-hidden="true"
+              className="w-full h-full object-cover object-bottom"
+            />
+          </div>
         </div>
-
-        {/* Soft bottom vignette for cohesive transition into the next block */}
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#18263D] via-[#18263D]/40 to-transparent pointer-events-none z-10" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20">
           <div className="max-w-xl lg:max-w-2xl space-y-6 text-center lg:text-left">
