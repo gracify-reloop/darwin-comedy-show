@@ -26,12 +26,12 @@ export const Route = createFileRoute("/2026-speak-life-comedy-fundraiser")({
       {
         property: "og:image",
         content:
-          "https://vibe.filesafe.space/1792120337530491806/attachments/eb5d7e11-398d-4854-a742-831db2b3a73d.jpg",
+          "https://vibe.filesafe.space/1792120337530491806/attachments/52be4dbb-6ee9-44e0-9608-1445f72a8bbe.jpg",
       },
       {
         name: "twitter:image",
         content:
-          "https://vibe.filesafe.space/1792120337530491806/attachments/eb5d7e11-398d-4854-a742-831db2b3a73d.jpg",
+          "https://vibe.filesafe.space/1792120337530491806/attachments/52be4dbb-6ee9-44e0-9608-1445f72a8bbe.jpg",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,13 +105,13 @@ function Index() {
       {/* Hero Section — bold coral-on-navy treatment matching the Speak Life Appeal spec */}
       <section className="relative overflow-hidden bg-[#152238] min-h-[440px] flex items-center">
         <img
-          src="https://vibe.filesafe.space/1792120337530491806/attachments/eb5d7e11-398d-4854-a742-831db2b3a73d.jpg"
-          alt=""
+          src="https://vibe.filesafe.space/1792120337530491806/attachments/52be4dbb-6ee9-44e0-9608-1445f72a8bbe.jpg"
+          alt="Speak Life Comedy Fundraiser Lineup"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-right md:object-center pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-right pointer-events-none"
         />
         {/* Right fade overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#152238] via-[#152238]/85 to-[#152238]/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#152238] via-[#152238]/85 to-[#152238]/15" />
         {/* Bottom fade */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#152238]/60 via-transparent to-transparent" />
 
