@@ -116,6 +116,11 @@ function RootShell({ children }: { children: ReactNode }) {
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/30 selection:text-foreground">
         {children}
         <Scripts />
+        {/* LeadConnector external page-visit tracking — loads on every page. */}
+        <script
+          src="https://l.darwins97seven.com/js/external-tracking.js"
+          data-tracking-id="tk_7f2198044dd84c679b6d0736fd172ae3"
+        />
       </body>
     </html>
   );
