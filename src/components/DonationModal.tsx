@@ -76,7 +76,7 @@ export const DonationModal: React.FC<DonationModalProps> = ({ isOpen, onClose })
               onClick={() => setDonationType("once")}
               className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all cursor-pointer ${
                 donationFrequency === "once"
-                  ? "bg-white text-[#1E293B] shadow-md"
+                  ? "bg-[#EE5D50] text-white shadow-md"
                   : "text-slate-600 hover:text-[#1E293B]"
               }`}
             >
