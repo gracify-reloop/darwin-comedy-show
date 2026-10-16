@@ -157,10 +157,10 @@ export function EventMainContent({
       </section>
 
       {/* Comedians Section */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+      <section className="rounded-3xl bg-[#152238] text-white p-6 sm:p-8 border border-white/10 shadow-xl space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-black text-[#1E293B] tracking-tight">Meet The Comedians</h2>
-          <span className="text-xs text-slate-500">Click comedian for bio</span>
+          <h2 className="text-2xl font-black text-white tracking-tight">Meet The Comedians</h2>
+          <span className="text-xs text-slate-300">Click comedian for bio</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -169,7 +169,7 @@ export function EventMainContent({
               key={speaker.id}
               type="button"
               onClick={() => onOpenSpeakerBio(speaker)}
-              className="w-full text-left p-3.5 rounded-2xl bg-[#FCF9F6] hover:bg-[#FFF1F0] border border-slate-200 hover:border-[#FCA5A5] transition flex items-center justify-between group cursor-pointer"
+              className="w-full text-left p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#EE5D50] transition flex items-center justify-between group cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <img
@@ -178,13 +178,13 @@ export function EventMainContent({
                   className="w-12 h-12 rounded-full object-cover border-2 border-[#EE5D50]/50 shrink-0 shadow-xs"
                 />
                 <div className="min-w-0">
-                  <h4 className="font-bold text-[#1E293B] text-sm group-hover:text-[#EE5D50] transition truncate">
+                  <h4 className="font-bold text-white text-sm group-hover:text-[#EE5D50] transition truncate">
                     {speaker.name}
                   </h4>
-                  <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">{speaker.role}</p>
+                  <p className="text-xs text-slate-300 line-clamp-1 mt-0.5">{speaker.role}</p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#EE5D50] shrink-0 ml-2 transition" />
+              <ChevronRight className="w-4 h-4 text-white/40 group-hover:text-[#EE5D50] shrink-0 ml-2 transition" />
             </button>
           ))}
         </div>
