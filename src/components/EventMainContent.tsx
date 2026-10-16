@@ -366,12 +366,6 @@ export function EventMainContent({
                     <div className="font-bold text-sm sm:text-base text-[#1E293B] leading-snug">
                       {faq.question}
                     </div>
-                    <div className="w-full bg-slate-100 rounded-full h-1.5 mt-1.5 overflow-hidden">
-                      <div
-                        className="bg-[#EE5D50] h-1.5 rounded-full transition-all duration-300"
-                        style={{ width: isOpen ? "100%" : "38%" }}
-                      />
-                    </div>
                   </div>
 
                   <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0 text-slate-600 transition">
