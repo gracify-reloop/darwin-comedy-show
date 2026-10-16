@@ -606,16 +606,18 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
                 </div>
               </div>
 
-              {/* Payment module */}
+              {/* Payment module - single column layout with Coupon Code placed cleanly */}
               <div className="rounded-xl border border-border/80 bg-secondary/20 p-4 space-y-3">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <ShieldCheck className="w-4 h-4 text-primary" />
                   <span>Confirm your name &amp; email, then complete payment securely.</span>
                 </div>
-                <PaymentCheckoutBlock
-                  key={selectionKey}
-                  fields={{ address: "hidden", phone: "hidden" }}
-                />
+                <div className="w-full">
+                  <PaymentCheckoutBlock
+                    key={selectionKey}
+                    fields={{ address: "hidden", phone: "hidden" }}
+                  />
+                </div>
               </div>
 
               <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">

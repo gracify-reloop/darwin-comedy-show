@@ -58,6 +58,42 @@
   --ring: oklch(0.55 0.22 255);
 }
 
+/* Hosted Checkout Styling: Single-column layout, hiding internal Order Summary, and placing Coupon code */
+.ghl-payment-checkout .ghl-payment-checkout__shell {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.25rem !important;
+}
+
+.ghl-payment-checkout .ghl-payment-checkout__main {
+  width: 100% !important;
+  order: 1 !important;
+}
+
+.ghl-payment-checkout .ghl-payment-checkout__aside {
+  width: 100% !important;
+  order: 2 !important;
+  position: static !important;
+}
+
+.ghl-payment-checkout .ghl-payment-checkout__aside .ghl-payment-checkout__card {
+  padding: 1rem 1.25rem !important;
+}
+
+/* Hide the duplicate order summary title, product lines/thumbnails, and subtotal/total within the checkout block */
+.ghl-payment-checkout .ghl-payment-checkout__aside .ghl-payment-checkout__title,
+.ghl-payment-checkout .ghl-payment-checkout__aside .ghl-payment-checkout__summary-list,
+.ghl-payment-checkout .ghl-payment-checkout__aside .ghl-payment-checkout__summary-total {
+  display: none !important;
+}
+
+/* Make Coupon input cleanly displayed as its own clean block without redundant spacing or lines */
+.ghl-payment-checkout .ghl-payment-checkout__coupon {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
