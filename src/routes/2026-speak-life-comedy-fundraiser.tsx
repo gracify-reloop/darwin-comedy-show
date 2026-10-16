@@ -12,7 +12,7 @@ import { EventMainContent } from "@/components/EventMainContent";
 export const Route = createFileRoute("/2026-speak-life-comedy-fundraiser")({
   head: () => ({
     meta: [
-      { title: "Speak Life Comedy Fundraiser | Darwin's 97 Seven" },
+      { title: "2026 Speak Life Comedy Fundraiser Tickets | Darwin's 97 Seven" },
       {
         name: "description",
         content:

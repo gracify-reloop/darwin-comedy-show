@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Speak Life Comedy Fundraiser | Darwin's 97 Seven" },
+      { title: "2026 Speak Life Comedy Fundraiser Tickets | Darwin's 97 Seven" },
       {
         name: "description",
         content:
