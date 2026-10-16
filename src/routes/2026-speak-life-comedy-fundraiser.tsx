@@ -26,12 +26,12 @@ export const Route = createFileRoute("/2026-speak-life-comedy-fundraiser")({
       {
         property: "og:image",
         content:
-          "https://assetsdrm.clientclub.net/images/events-management/gcs_crm-events-production/location/R3WWfPdPV5R9V55l4OmR/events-management/cover-images/935e8422-58f1-4add-a0c4-4a215424cb59.png?fmt=webp&qlt=80&rsz=fit&wdt=1920",
+          "https://vibe.filesafe.space/1792120337530491806/attachments/eb5d7e11-398d-4854-a742-831db2b3a73d.jpg",
       },
       {
         name: "twitter:image",
         content:
-          "https://assetsdrm.clientclub.net/images/events-management/gcs_crm-events-production/location/R3WWfPdPV5R9V55l4OmR/events-management/cover-images/935e8422-58f1-4add-a0c4-4a215424cb59.png?fmt=webp&qlt=80&rsz=fit&wdt=1920",
+          "https://vibe.filesafe.space/1792120337530491806/attachments/eb5d7e11-398d-4854-a742-831db2b3a73d.jpg",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,10 +105,10 @@ function Index() {
       {/* Hero Section — bold coral-on-navy treatment matching the Speak Life Appeal spec */}
       <section className="relative overflow-hidden bg-[#152238] min-h-[440px] flex items-center">
         <img
-          src="https://vibe.filesafe.space/1792120337530491806/attachments/b02af43b-d92b-4d3d-94e2-73dac03248e5.png"
+          src="https://vibe.filesafe.space/1792120337530491806/attachments/eb5d7e11-398d-4854-a742-831db2b3a73d.jpg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-right md:object-center pointer-events-none"
         />
         {/* Right fade overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#152238] via-[#152238]/85 to-[#152238]/20" />
