@@ -102,21 +102,27 @@ function Index() {
         </div>
       </header>
 
-      {/* Hero Section — bold coral-on-navy treatment matching the Speak Life Appeal spec */}
-      <section className="relative overflow-hidden bg-[#152238] min-h-[440px] flex items-center">
-        <img
-          src="https://vibe.filesafe.space/1792120337530491806/attachments/52be4dbb-6ee9-44e0-9608-1445f72a8bbe.jpg"
-          alt="Speak Life Comedy Fundraiser Lineup"
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-right pointer-events-none"
-        />
-        {/* Right fade overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#152238] via-[#152238]/85 to-[#152238]/15" />
-        {/* Bottom fade */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#152238]/60 via-transparent to-transparent" />
+      {/* Hero Section — bold coral-on-navy treatment with comedian artwork positioned to the right */}
+      <section className="relative overflow-hidden bg-[#152238] min-h-[500px] lg:min-h-[560px] flex items-center">
+        {/* Comedians image container: anchored to the right half so the bottom banner graphic stays clear of the headline/CTA text */}
+        <div className="absolute inset-y-0 right-0 w-full lg:w-[62%] pointer-events-none select-none overflow-hidden">
+          <img
+            src="https://vibe.filesafe.space/1792120337530491806/attachments/52be4dbb-6ee9-44e0-9608-1445f72a8bbe.jpg"
+            alt="Speak Life Comedy Fundraiser Lineup"
+            aria-hidden="true"
+            className="w-full h-full object-cover object-[right_top] md:object-[right_center]"
+          />
+          {/* Subtle left-side blend into navy */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#152238] via-[#152238]/60 to-transparent lg:from-[#152238] lg:via-[#152238]/30 lg:to-transparent" />
+        </div>
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
-          <div className="max-w-2xl space-y-6 text-center lg:text-left">
+        {/* Heavy solid-to-transparent backdrop overlay on the left to guarantee 100% crisp readability over any underlap */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#152238] via-[#152238]/95 to-transparent max-w-3xl pointer-events-none" />
+        {/* Soft bottom vignette */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#152238]/80 to-transparent pointer-events-none" />
+
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20">
+          <div className="max-w-xl lg:max-w-2xl space-y-6 text-center lg:text-left">
             {/* Badge pill */}
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EE5D50]/10 border border-[#EE5D50]/20 text-[#EE5D50] font-extrabold text-xs uppercase tracking-wider backdrop-blur-sm">
               <MapPin className="w-3.5 h-3.5" />
