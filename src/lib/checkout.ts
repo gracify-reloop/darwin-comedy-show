@@ -62,4 +62,4 @@ export interface OrderLine {
 }
 
 export const inputClass =
-  "w-full rounded-lg border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 transition focus:outline-none focus:ring-2 focus:ring-primary";
+  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 shadow-sm transition focus:outline-none focus:border-[#EE5D50] focus:ring-2 focus:ring-[#EE5D50]/20";

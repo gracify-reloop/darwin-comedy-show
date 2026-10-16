@@ -207,24 +207,25 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl border-border bg-card text-foreground p-0 overflow-hidden sm:rounded-2xl max-h-[92vh] flex flex-col">
-        {/* Header */}
-        <div className="bg-secondary/70 border-b border-border p-5 sm:p-6">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary/20 text-primary border border-primary/30 mb-2">
-            <Ticket className="w-3 h-3" />
-            <span>Event registration</span>
+      <DialogContent className="max-w-2xl border-slate-200 bg-white text-slate-800 p-0 overflow-hidden sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl">
+        {/* Header matching screenshot styling: Appeal header with heart badge, dark blue bold title, clean subtitle */}
+        <div className="bg-white border-b border-slate-100 p-6 sm:p-7 pb-5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EE5D50] mb-2">
+            <span className="text-sm">❤️</span>
+            <span>DARWIN 97 SEVEN SPEAK LIFE APPEAL</span>
           </div>
-          <DialogTitle className="text-2xl font-bold tracking-tight text-foreground">
-            Get your tickets
+          <DialogTitle className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
+            Speak Life Comedy Fundraiser
           </DialogTitle>
-          <DialogDescription className="text-sm text-muted-foreground mt-1">
-            Speak Life Comedy Fundraiser · Sat, Nov 21 · Darwin Baptist Church
+          <DialogDescription className="text-sm text-slate-500 mt-1.5 leading-relaxed">
+            Every ticket reaches someone falling through the gaps: prayer, care, and a message of
+            life.
           </DialogDescription>
           <StepIndicator step={step} labels={STEP_LABELS} canGoTo={canGoTo} onGoTo={goToStep} />
         </div>
 
         {/* Body */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <div className="p-6 sm:p-7 overflow-y-auto space-y-6 bg-slate-50/40">
           {step === 1 && <ShowStep show={show} onPick={handleShowPick} />}
           {step === 2 && show && <TicketsStep show={show} qty={qty} setTierQty={setTierQty} />}
           {step === 3 && (
@@ -251,19 +252,19 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
 
         {/* Footer nav */}
         {step < 5 && (
-          <div className="border-t border-border p-4 sm:px-6 flex items-center justify-between bg-secondary/30">
+          <div className="border-t border-slate-100 p-4 sm:px-7 flex items-center justify-between bg-white">
             <button
               type="button"
               onClick={goBack}
               disabled={step === 1}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 disabled:opacity-40 disabled:cursor-not-allowed transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
             >
               <ChevronLeft className="w-4 h-4" />
               Back
             </button>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               {step === 2 && totalTickets > 0 && (
-                <span className="text-xs text-muted-foreground tabular-nums">
+                <span className="text-xs font-semibold text-slate-500 tabular-nums">
                   {formatAUD(subtotal)} · {totalTickets} {totalTickets === 1 ? "ticket" : "tickets"}
                 </span>
               )}
@@ -271,7 +272,7 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
                 type="button"
                 onClick={goNext}
                 disabled={continueDisabled}
-                className="inline-flex items-center gap-1 px-5 py-2.5 rounded-lg text-sm font-bold bg-primary text-primary-foreground shadow hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl text-sm font-bold bg-[#EE5D50] text-white shadow-sm hover:bg-[#E34A3C] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
               >
                 {continueLabel}
                 <ChevronRight className="w-4 h-4" />
@@ -280,18 +281,18 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
           </div>
         )}
         {step === 5 && (
-          <div className="border-t border-border p-4 sm:px-6 flex items-center justify-between bg-secondary/30">
+          <div className="border-t border-slate-100 p-4 sm:px-7 flex items-center justify-between bg-white">
             <button
               type="button"
               onClick={goBack}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition"
             >
               <ChevronLeft className="w-4 h-4" />
               Back to review
             </button>
-            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Lock className="w-3.5 h-3.5" />
-              Secure checkout
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+              <Lock className="w-3.5 h-3.5 text-[#EE5D50]" />
+              Secure 256-bit checkout
             </span>
           </div>
         )}

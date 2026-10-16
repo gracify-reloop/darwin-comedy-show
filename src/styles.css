@@ -56,6 +56,17 @@
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.55 0.22 255);
+
+  /* Speak Life Appeal Form Light Theme Tokens */
+  --form-coral: #ee5d50;
+  --form-coral-hover: #e34a3c;
+  --form-coral-subtle: #fff1f0;
+  --form-coral-border: #fca5a5;
+  --form-navy: #1e293b;
+  --form-muted-text: #64748b;
+  --form-warm-bg: #fef9f5;
+  --form-yellow-banner: #fef3c7;
+  --form-yellow-banner-border: #fde68a;
 }
 
 /* Hosted Checkout Styling: Single-column layout, hiding internal Order Summary, and placing Coupon code */

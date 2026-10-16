@@ -10,14 +10,14 @@ interface StepIndicatorProps {
 
 export function StepIndicator({ step, labels, canGoTo, onGoTo }: StepIndicatorProps) {
   return (
-    <div className="mt-4 flex items-center gap-1.5 flex-wrap">
+    <div className="mt-5 flex items-center gap-2 flex-wrap">
       {labels.map((label, i) => {
         const n = (i + 1) as Step;
         const active = n === step;
         const done = n < step;
         const reachable = canGoTo(n);
         return (
-          <div key={label} className="flex items-center gap-1.5 min-w-0">
+          <div key={label} className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               disabled={!reachable}
@@ -31,27 +31,31 @@ export function StepIndicator({ step, labels, canGoTo, onGoTo }: StepIndicatorPr
               <span
                 className={`flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-bold shrink-0 transition ${
                   active
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-[#EE5D50] text-white shadow-sm"
                     : done
-                      ? "bg-primary/20 text-primary border border-primary/40"
-                      : "bg-secondary border border-border text-muted-foreground"
+                      ? "bg-[#FFF1F0] text-[#EE5D50] border border-[#FCA5A5]"
+                      : "bg-slate-100 border border-slate-200 text-slate-400"
                 } ${
                   reachable && !active
-                    ? "group-hover:border-primary/60 group-hover:text-primary"
+                    ? "group-hover:border-[#EE5D50]/60 group-hover:text-[#EE5D50]"
                     : ""
                 }`}
               >
-                {done ? <Check className="w-3 h-3" /> : n}
+                {done ? <Check className="w-3.5 h-3.5 stroke-[2.5]" /> : n}
               </span>
               <span
                 className={`text-xs hidden sm:inline ${
-                  active ? "text-foreground font-medium" : "text-muted-foreground"
+                  active
+                    ? "text-[#1E293B] font-bold"
+                    : done
+                      ? "text-slate-600 font-medium"
+                      : "text-slate-400"
                 }`}
               >
                 {label}
               </span>
             </button>
-            {i < labels.length - 1 && <span className="text-muted-foreground/40 mx-0.5">·</span>}
+            {i < labels.length - 1 && <span className="text-slate-300 mx-0.5">·</span>}
           </div>
         );
       })}

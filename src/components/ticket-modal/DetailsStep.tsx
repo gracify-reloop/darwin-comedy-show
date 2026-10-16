@@ -10,17 +10,29 @@ interface DetailsStepProps {
 
 export function DetailsStep({ contact, setContact, showErrors, errors }: DetailsStepProps) {
   const fieldError = (name: keyof Contact) =>
-    showErrors && errors[name] ? "border-destructive" : "border-border";
+    showErrors && errors[name]
+      ? "border-red-500 ring-1 ring-red-400 bg-red-50/30"
+      : "border-slate-200 bg-white";
 
   return (
-    <div className="space-y-4">
-      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Contact &amp; billing details
-      </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div className="space-y-5">
+      {/* Contact information header with credit card / contact icon matching screenshot */}
+      <div>
+        <div className="flex items-center gap-2 mb-1">
+          <span className="text-base">💳</span>
+          <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#1E293B]">
+            Your Details &amp; Contact Information
+          </h3>
+        </div>
+        <p className="text-xs text-slate-500">
+          Enter your name and email to receive your tickets and event updates.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
-          <label className="text-xs font-medium text-foreground block mb-1.5">
-            Full name <span className="text-destructive">*</span>
+          <label className="text-xs font-bold text-slate-700 block mb-1.5">
+            First &amp; Last Name <span className="text-[#EE5D50]">*</span>
           </label>
           <input
             type="text"
@@ -30,12 +42,12 @@ export function DetailsStep({ contact, setContact, showErrors, errors }: Details
             className={`${inputClass} ${fieldError("name")}`}
           />
           {showErrors && errors.name && (
-            <p className="text-xs text-destructive mt-1">{errors.name}</p>
+            <p className="text-xs text-red-600 mt-1 font-medium">{errors.name}</p>
           )}
         </div>
         <div>
-          <label className="text-xs font-medium text-foreground block mb-1.5">
-            Email <span className="text-destructive">*</span>
+          <label className="text-xs font-bold text-slate-700 block mb-1.5">
+            Email Address <span className="text-[#EE5D50]">*</span>
           </label>
           <input
             type="email"
@@ -45,14 +57,14 @@ export function DetailsStep({ contact, setContact, showErrors, errors }: Details
             className={`${inputClass} ${fieldError("email")}`}
           />
           {showErrors && errors.email && (
-            <p className="text-xs text-destructive mt-1">{errors.email}</p>
+            <p className="text-xs text-red-600 mt-1 font-medium">{errors.email}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="text-xs font-medium text-foreground block mb-1.5">
-          Phone <span className="text-muted-foreground/60">(optional)</span>
+        <label className="text-xs font-bold text-slate-700 block mb-1.5">
+          Mobile Phone <span className="text-slate-400 font-normal">(optional)</span>
         </label>
         <input
           type="tel"
@@ -63,14 +75,14 @@ export function DetailsStep({ contact, setContact, showErrors, errors }: Details
         />
       </div>
 
-      <div className="pt-2 border-t border-border/60">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
-          Billing address
+      <div className="pt-3 border-t border-slate-200">
+        <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-3">
+          Billing Address
         </p>
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           <div>
-            <label className="text-xs font-medium text-foreground block mb-1.5">
-              Address line 1 <span className="text-destructive">*</span>
+            <label className="text-xs font-bold text-slate-700 block mb-1.5">
+              Address line 1 <span className="text-[#EE5D50]">*</span>
             </label>
             <input
               type="text"
@@ -80,13 +92,13 @@ export function DetailsStep({ contact, setContact, showErrors, errors }: Details
               className={`${inputClass} ${fieldError("line1")}`}
             />
             {showErrors && errors.line1 && (
-              <p className="text-xs text-destructive mt-1">{errors.line1}</p>
+              <p className="text-xs text-red-600 mt-1 font-medium">{errors.line1}</p>
             )}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1.5">
-                Suburb / City <span className="text-destructive">*</span>
+              <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                Suburb / City <span className="text-[#EE5D50]">*</span>
               </label>
               <input
                 type="text"
@@ -96,12 +108,12 @@ export function DetailsStep({ contact, setContact, showErrors, errors }: Details
                 className={`${inputClass} ${fieldError("city")}`}
               />
               {showErrors && errors.city && (
-                <p className="text-xs text-destructive mt-1">{errors.city}</p>
+                <p className="text-xs text-red-600 mt-1 font-medium">{errors.city}</p>
               )}
             </div>
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1.5">
-                State <span className="text-destructive">*</span>
+              <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                State <span className="text-[#EE5D50]">*</span>
               </label>
               <input
                 type="text"
@@ -111,14 +123,14 @@ export function DetailsStep({ contact, setContact, showErrors, errors }: Details
                 className={`${inputClass} ${fieldError("state")}`}
               />
               {showErrors && errors.state && (
-                <p className="text-xs text-destructive mt-1">{errors.state}</p>
+                <p className="text-xs text-red-600 mt-1 font-medium">{errors.state}</p>
               )}
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1.5">
-                Post code <span className="text-destructive">*</span>
+              <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                Post code <span className="text-[#EE5D50]">*</span>
               </label>
               <input
                 type="text"
@@ -128,12 +140,12 @@ export function DetailsStep({ contact, setContact, showErrors, errors }: Details
                 className={`${inputClass} ${fieldError("postcode")}`}
               />
               {showErrors && errors.postcode && (
-                <p className="text-xs text-destructive mt-1">{errors.postcode}</p>
+                <p className="text-xs text-red-600 mt-1 font-medium">{errors.postcode}</p>
               )}
             </div>
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1.5">
-                Country <span className="text-destructive">*</span>
+              <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                Country <span className="text-[#EE5D50]">*</span>
               </label>
               <select
                 value={contact.country}

@@ -23,48 +23,45 @@ export function ReviewStep({
   errors,
 }: ReviewStepProps) {
   return (
-    <div className="space-y-4">
-      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Review your order
-      </p>
+    <div className="space-y-5">
+      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Review Your Order</p>
 
-      {/* Order summary */}
-      <div className="rounded-xl border border-border bg-secondary/30 p-4 space-y-3">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Clock className="w-4 h-4 text-primary" />
+      {/* Order summary card matching screenshot palette */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3.5 shadow-xs">
+        <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+          <Clock className="w-4 h-4 text-[#EE5D50]" />
           <span>
             {session.title} · {session.time} · {session.doors}
           </span>
         </div>
-        <div className="border-t border-border/60 pt-3 space-y-2.5">
+        <div className="border-t border-slate-100 pt-3.5 space-y-2.5">
           {lines.map((l) => (
             <div key={l.name} className="flex items-center justify-between text-sm">
               <div className="min-w-0">
-                <span className="font-medium text-foreground">{l.name}</span>
-                <span className="text-muted-foreground"> × {l.qty}</span>
+                <span className="font-bold text-[#1E293B]">{l.name}</span>
+                <span className="text-slate-500"> × {l.qty}</span>
               </div>
-              <span className="font-semibold text-foreground tabular-nums">
+              <span className="font-extrabold text-[#1E293B] tabular-nums">
                 {formatAUD(l.price * l.qty)}
               </span>
             </div>
           ))}
-          {lines.length === 0 && (
-            <p className="text-sm text-muted-foreground">No tickets selected.</p>
-          )}
+          {lines.length === 0 && <p className="text-sm text-slate-500">No tickets selected.</p>}
         </div>
-        <div className="border-t border-border/60 pt-3 flex items-center justify-between">
-          <span className="text-sm font-medium text-foreground">Total due</span>
-          <span className="text-lg font-bold text-primary tabular-nums">{formatAUD(subtotal)}</span>
+        <div className="border-t border-slate-100 pt-3.5 flex items-center justify-between">
+          <span className="text-sm font-bold text-slate-700">Total due</span>
+          <span className="text-2xl font-black text-[#EE5D50] tabular-nums tracking-tight">
+            {formatAUD(subtotal)}
+          </span>
         </div>
       </div>
 
-      {/* Editable contact information — auto-filled from the Details step */}
-      <div className="rounded-xl border border-border/70 bg-background/60 p-4">
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
-          <Pencil className="w-3.5 h-3.5 text-primary" />
+      {/* Editable contact information card */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="flex items-center gap-2 text-xs text-slate-500 mb-4 pb-3 border-b border-slate-100">
+          <Pencil className="w-3.5 h-3.5 text-[#EE5D50]" />
           <span>
-            Contact information is pre-filled from your details &mdash; edit anything below if it
-            needs updating.
+            Pre-filled from your details &mdash; edit directly below if anything needs updating.
           </span>
         </div>
         <DetailsStep
@@ -75,9 +72,9 @@ export function ReviewStep({
         />
       </div>
 
-      <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground rounded-xl border border-dashed border-border/70 bg-secondary/20 p-3">
-        <Lock className="w-3.5 h-3.5 text-primary shrink-0" />
-        <span>Need to change something? Tap any step above to edit it. Payment is next.</span>
+      <div className="flex items-center justify-center gap-2 text-xs text-slate-500 rounded-xl border border-dashed border-slate-300 bg-white/60 p-3">
+        <Lock className="w-3.5 h-3.5 text-[#EE5D50] shrink-0" />
+        <span>Need to adjust your tickets? Click any step above to edit. Payment is next.</span>
       </div>
     </div>
   );
