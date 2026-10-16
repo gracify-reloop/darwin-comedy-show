@@ -17,8 +17,6 @@ import {
   ChevronUp,
 } from "lucide-react";
 import { EVENT_DETAILS, SCHEDULE_SESSIONS, SPEAKERS, FAQS, type Speaker } from "@/lib/event-data";
-import { STORIES } from "@/components/FundraiserSections";
-import { ChevronLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 
 // Icon & badge mapping suited to each FAQ question (fixed-length, always has at least one entry)
@@ -63,7 +61,6 @@ export function EventMainContent({
   openFaqIndex,
   onToggleFaq,
 }: EventMainContentProps) {
-  const [storyIndex, setStoryIndex] = useState(0);
   const [comedianImageIndex, setComedianImageIndex] = useState(0);
 
   useEffect(() => {
@@ -153,72 +150,6 @@ export function EventMainContent({
                     }`}
                   />
                 ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonial Quote Carousel from Screenshot 3 */}
-      <section className="relative rounded-3xl bg-[#1E293B] text-white p-6 sm:p-8 shadow-xl overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div className="md:col-span-5 flex justify-center">
-            <div className="p-2.5 rounded-3xl bg-[#EE5D50] shadow-lg max-w-[240px] w-full">
-              <img
-                src={STORIES[storyIndex]?.image ?? ""}
-                alt={STORIES[storyIndex]?.author ?? "Community Ambassador"}
-                className="w-full h-auto rounded-2xl object-cover aspect-square"
-              />
-            </div>
-          </div>
-
-          <div className="md:col-span-7 space-y-4">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#FEBA20]">
-              COMMUNITY IMPACT STORY
-            </div>
-            <blockquote className="text-base sm:text-lg lg:text-xl font-extrabold uppercase leading-snug tracking-tight text-white">
-              {STORIES[storyIndex]?.quote}
-            </blockquote>
-            <div className="text-xs font-semibold text-slate-300">
-              — {STORIES[storyIndex]?.author}, {STORIES[storyIndex]?.role}
-            </div>
-
-            <div className="flex items-center justify-between pt-2">
-              <button
-                type="button"
-                onClick={() => onOpenTicketModal()}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#EE5D50] hover:bg-[#E34A3C] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
-              >
-                <span>Read More &rsaquo;</span>
-              </button>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setStoryIndex((i) => (i === 0 ? STORIES.length - 1 : i - 1))}
-                  className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
-                  aria-label="Previous story"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                {STORIES.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setStoryIndex(idx)}
-                    className={`h-2 rounded-full transition-all ${
-                      storyIndex === idx ? "w-6 bg-[#EE5D50]" : "w-2 bg-white/30"
-                    }`}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  />
-                ))}
-                <button
-                  type="button"
-                  onClick={() => setStoryIndex((i) => (i === STORIES.length - 1 ? 0 : i + 1))}
-                  className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
-                  aria-label="Next story"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
               </div>
             </div>
           </div>
