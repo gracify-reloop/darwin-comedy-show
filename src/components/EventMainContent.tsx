@@ -19,7 +19,7 @@ import {
 import { EVENT_DETAILS, SCHEDULE_SESSIONS, SPEAKERS, FAQS, type Speaker } from "@/lib/event-data";
 import { STORIES } from "@/components/FundraiserSections";
 import { ChevronLeft } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 // Icon & badge mapping suited to each FAQ question (fixed-length, always has at least one entry)
 const FAQ_ICON_MAP = [
@@ -29,6 +29,25 @@ const FAQ_ICON_MAP = [
   { icon: Heart, badge: "Cause", badgeBg: "bg-[#EE5D50]" },
   { icon: Users, badge: "Groups", badgeBg: "bg-[#1E293B]" },
   { icon: TicketIcon, badge: "Passes", badgeBg: "bg-[#FEBA20]" },
+] as const;
+
+const COMEDIAN_SHOWCASE_IMAGES = [
+  {
+    url: "https://vibe.filesafe.space/1792120337530491806/attachments/8dda3861-ce28-478c-a1a8-8e35e3cfbc6e.jpg",
+    name: "Comedian Showcase 1",
+  },
+  {
+    url: "https://vibe.filesafe.space/1792120337530491806/attachments/54526dc1-5b23-4b04-bac4-ac65211cc5ce.jpg",
+    name: "Comedian Showcase 2",
+  },
+  {
+    url: "https://vibe.filesafe.space/1792120337530491806/attachments/e646b94e-858f-4eb2-9e04-213351489bc4.jpg",
+    name: "Comedian Showcase 3",
+  },
+  {
+    url: "https://vibe.filesafe.space/1792120337530491806/attachments/9afa26d1-0988-4d68-8d46-57e8dbaea6a3.jpg",
+    name: "Comedian Showcase 4",
+  },
 ] as const;
 
 interface EventMainContentProps {
@@ -45,6 +64,14 @@ export function EventMainContent({
   onToggleFaq,
 }: EventMainContentProps) {
   const [storyIndex, setStoryIndex] = useState(0);
+  const [comedianImageIndex, setComedianImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setComedianImageIndex((prev) => (prev + 1) % COMEDIAN_SHOWCASE_IMAGES.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <div className="lg:col-span-7 space-y-10">
@@ -101,12 +128,32 @@ export function EventMainContent({
           </div>
 
           <div className="md:col-span-5 flex justify-center">
-            <div className="relative rounded-2xl overflow-hidden p-2 bg-[#18263D] border border-slate-200/80 shadow-md max-w-sm w-full">
-              <img
-                src="https://vibe.filesafe.space/1792120337530491806/attachments/f2fe8d24-f068-4820-92d7-11b5372a1dba.jpg"
-                alt="Speak Life Comedy Fundraiser Comedians"
-                className="w-full h-auto rounded-xl object-cover shadow-sm"
-              />
+            <div className="relative rounded-2xl overflow-hidden p-2 bg-[#18263D] border border-slate-200/80 shadow-md max-w-xs w-full aspect-[9/16] sm:aspect-[3/4]">
+              <div className="relative w-full h-full rounded-xl overflow-hidden bg-slate-900">
+                {COMEDIAN_SHOWCASE_IMAGES.map((img, idx) => (
+                  <img
+                    key={img.url}
+                    src={img.url}
+                    alt={img.name}
+                    className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out ${
+                      comedianImageIndex === idx
+                        ? "opacity-100 z-10"
+                        : "opacity-0 z-0 pointer-events-none"
+                    }`}
+                  />
+                ))}
+              </div>
+              {/* Subtle indicators for rotation */}
+              <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5 z-20 pointer-events-none">
+                {COMEDIAN_SHOWCASE_IMAGES.map((_, idx) => (
+                  <span
+                    key={idx}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      comedianImageIndex === idx ? "w-5 bg-[#EE5D50]" : "w-1.5 bg-white/50"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
