@@ -37,6 +37,12 @@ export const Route = createFileRoute("/2026-speak-life-comedy-fundraiser")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://events.darwins977.com/2026-speak-life-comedy-fundraiser",
+      },
+    ],
   }),
   component: Index,
 });
@@ -63,8 +69,51 @@ function Index() {
     setOpenFaqIndex(openFaqIndex === idx ? null : idx);
   };
 
+  // JSON-LD structured data — Event schema for rich search results.
+  const eventJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: EVENT_DETAILS.title,
+    description:
+      "A night of non-stop laughter, joy, and purpose in Darwin! 100% clean comedy shows raising funds for Darwin's 97 Seven Speak Life Appeal. Sat, Nov 21 at Darwin Baptist Church.",
+    startDate: "2026-11-21T18:30:00+09:30",
+    endDate: "2026-11-21T22:00:00+09:30",
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    image: [EVENT_DETAILS.coverImage],
+    location: {
+      "@type": "Place",
+      name: EVENT_DETAILS.venue,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Ross Smith Avenue",
+        addressLocality: "Ludmilla",
+        addressRegion: "NT",
+        postalCode: "0820",
+        addressCountry: "AU",
+      },
+    },
+    organizer: {
+      "@type": "Organization",
+      name: EVENT_DETAILS.organizer.name,
+      url: EVENT_DETAILS.organizer.website,
+    },
+    offers: TICKETS.map((ticket) => ({
+      "@type": "Offer",
+      name: ticket.name,
+      price: ticket.price.toFixed(2),
+      priceCurrency: "AUD",
+      availability: "https://schema.org/InStock",
+      url: "https://events.darwins977.com/2026-speak-life-comedy-fundraiser",
+    })),
+  };
+
   return (
     <div className="min-h-screen bg-[#FCF9F6] text-[#1E293B] antialiased selection:bg-[#EE5D50] selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
+      />
       {/* Top Navbar matching screenshot 1 */}
       <header className="w-full bg-white border-b border-slate-200/80 sticky top-0 z-40 shadow-xs">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">

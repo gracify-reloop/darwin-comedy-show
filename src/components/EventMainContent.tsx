@@ -132,6 +132,8 @@ export function EventMainContent({
                     key={img.url}
                     src={img.url}
                     alt={img.name}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding="async"
                     className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out ${
                       comedianImageIndex === idx
                         ? "opacity-100 z-10"
@@ -175,6 +177,8 @@ export function EventMainContent({
                 <img
                   src={speaker.image}
                   alt={speaker.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-12 h-12 rounded-full object-cover border-2 border-[#EE5D50]/50 shrink-0 shadow-xs"
                 />
                 <div className="min-w-0">
@@ -269,6 +273,8 @@ export function EventMainContent({
             <img
               src={EVENT_DETAILS.organizer.logo}
               alt={EVENT_DETAILS.organizer.name}
+              loading="lazy"
+              decoding="async"
               className="w-14 h-14 rounded-full object-cover border border-slate-200 bg-white"
             />
             <div>

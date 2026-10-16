@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R2026SpeakLifeComedyFundraiserRouteImport } from './routes/2026-speak-life-comedy-fundraiser'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,31 +24,40 @@ const R2026SpeakLifeComedyFundraiserRoute =
     path: '/2026-speak-life-comedy-fundraiser',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/2026-speak-life-comedy-fundraiser': typeof R2026SpeakLifeComedyFundraiserRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/2026-speak-life-comedy-fundraiser': typeof R2026SpeakLifeComedyFundraiserRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/2026-speak-life-comedy-fundraiser': typeof R2026SpeakLifeComedyFundraiserRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/2026-speak-life-comedy-fundraiser'
+  fullPaths: '/' | '/2026-speak-life-comedy-fundraiser' | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/2026-speak-life-comedy-fundraiser'
-  id: '__root__' | '/' | '/2026-speak-life-comedy-fundraiser'
+  to: '/' | '/2026-speak-life-comedy-fundraiser' | '/sitemap.xml'
+  id: '__root__' | '/' | '/2026-speak-life-comedy-fundraiser' | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R2026SpeakLifeComedyFundraiserRoute: typeof R2026SpeakLifeComedyFundraiserRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -66,12 +76,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R2026SpeakLifeComedyFundraiserRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R2026SpeakLifeComedyFundraiserRoute: R2026SpeakLifeComedyFundraiserRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
