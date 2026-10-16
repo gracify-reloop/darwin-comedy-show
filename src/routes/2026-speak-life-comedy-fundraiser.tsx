@@ -112,8 +112,14 @@ function Index() {
             aria-hidden="true"
             className="w-full h-full object-cover object-bottom"
           />
-          {/* Left blend from image edge into section navy */}
-          <div className="absolute inset-y-0 left-0 w-24 sm:w-36 lg:w-44 bg-gradient-to-r from-[#18263D] to-transparent pointer-events-none" />
+          {/* Angled, gradual left blend from image edge into section navy */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(100deg, #18263D 0%, #18263D 24%, rgba(24,38,61,0.92) 42%, rgba(24,38,61,0.5) 62%, rgba(24,38,61,0.16) 82%, rgba(24,38,61,0) 100%)",
+            }}
+          />
         </div>
 
         {/* Soft bottom vignette for cohesive transition into the next block */}
