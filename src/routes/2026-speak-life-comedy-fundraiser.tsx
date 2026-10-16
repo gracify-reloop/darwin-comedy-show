@@ -112,12 +112,12 @@ function Index() {
             aria-hidden="true"
             className="w-full h-full object-cover object-bottom"
           />
-          {/* Angled, gradual left blend from image edge into section navy */}
+          {/* Angled, gradual left blend — starts near the container's left edge (~50% of screen) and fades slowly */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(100deg, #18263D 0%, #18263D 24%, rgba(24,38,61,0.92) 42%, rgba(24,38,61,0.5) 62%, rgba(24,38,61,0.16) 82%, rgba(24,38,61,0) 100%)",
+                "linear-gradient(96deg, #18263D 0%, rgba(24,38,61,0.9) 14%, rgba(24,38,61,0.6) 34%, rgba(24,38,61,0.28) 58%, rgba(24,38,61,0.06) 82%, rgba(24,38,61,0) 100%)",
             }}
           />
         </div>
