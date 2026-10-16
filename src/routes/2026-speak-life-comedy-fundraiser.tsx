@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Calendar, Share2, Clock, Ticket, Sparkles, Heart } from "lucide-react";
+import { Calendar, MapPin, Clock, Ticket, Sparkles, Heart } from "lucide-react";
 import { EVENT_DETAILS, TICKETS, type Speaker } from "@/lib/event-data";
 import { TicketModal } from "@/components/TicketModal";
 import { SpeakerModal } from "@/components/SpeakerModal";
@@ -46,7 +46,6 @@ function Index() {
   const [selectedTicketId, setSelectedTicketId] = useState<string | null>(null);
   const [activeSpeaker, setActiveSpeaker] = useState<Speaker | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
-  const [copiedShare, setCopiedShare] = useState(false);
 
   const handleOpenTicketModal = (ticketId?: string) => {
     setSelectedTicketId(ticketId ?? null);
@@ -58,14 +57,6 @@ function Index() {
     if (!isCheckoutReturn()) return;
     setTicketModalOpen(true);
   }, []);
-
-  const handleShare = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
-      setCopiedShare(true);
-      setTimeout(() => setCopiedShare(false), 2000);
-    }
-  };
 
   const toggleFaq = (idx: number) => {
     setOpenFaqIndex(openFaqIndex === idx ? null : idx);
@@ -112,65 +103,73 @@ function Index() {
         </div>
       </header>
 
-      {/* Hero Section matching Screenshot 1 */}
-      <section className="relative w-full bg-[#0D1624] text-white overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-40 scale-102"
-          style={{
-            backgroundImage: `url('https://vibe.filesafe.space/1792120337530491806/attachments/b02af43b-d92b-4d3d-94e2-73dac03248e5.png')`,
-          }}
+      {/* Hero Section — bold coral-on-navy treatment matching the Speak Life Appeal spec */}
+      <section className="relative overflow-hidden bg-[#152238] min-h-[440px] flex items-center">
+        <img
+          src="https://vibe.filesafe.space/1792120337530491806/attachments/b02af43b-d92b-4d3d-94e2-73dac03248e5.png"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D1624] via-[#0D1624]/85 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0D1624] via-transparent to-black/30" />
+        {/* Right fade overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#152238] via-[#152238]/85 to-[#152238]/20" />
+        {/* Bottom fade */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#152238]/60 via-transparent to-transparent" />
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-12 sm:pb-16 z-10">
-          <div className="max-w-2xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-white/90 border border-white/20 backdrop-blur-md">
-              <span className="text-[#EE5D50]">❤️</span>
-              <span>SPEAK LIFE APPEAL</span>
-            </div>
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+          <div className="max-w-2xl space-y-6 text-center lg:text-left">
+            {/* Badge pill */}
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EE5D50]/10 border border-[#EE5D50]/20 text-[#EE5D50] font-extrabold text-xs uppercase tracking-wider backdrop-blur-sm">
+              <MapPin className="w-3.5 h-3.5" />
+              <span>Speak Life Appeal</span>
+            </span>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[1.05]">
+            {/* Headline */}
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.08] drop-shadow-lg">
               LAUGH. GIVE. <br />
-              <span className="text-[#EE5D50]">SPEAK LIFE</span> <br />
-              <span className="text-[#FEBA20]">OVER DARWIN</span>
+              <span className="text-gradient-coral font-black">SPEAK LIFE</span> <br />
+              OVER DARWIN
             </h1>
 
-            <p className="text-lg sm:text-xl text-slate-200 font-medium leading-relaxed">
+            {/* Subline */}
+            <p className="text-lg sm:text-xl md:text-2xl font-bold text-white/90 leading-snug max-w-xl mx-auto lg:mx-0 drop-shadow-md">
               Join top Australian comedians for a night of 100% clean comedy, non-stop joy, and
               purpose to raise funds for Darwin's 97 Seven Careline &amp; Speak Life Appeal.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-2">
-              <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#EE5D50] text-white shadow-sm">
+            {/* Event-detail pills */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EE5D50] text-white font-extrabold text-xs uppercase tracking-wide shadow-md">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>SAT 21 NOV · 6:30PM &amp; 8:30PM</span>
-              </div>
-              <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-white backdrop-blur-md border border-white/20">
+                <span>Sat 21 Nov · 6:30PM &amp; 8:30PM</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 text-white font-extrabold text-xs uppercase tracking-wide drop-shadow">
                 <Clock className="w-3.5 h-3.5" />
-                <span>TWO SHOWS</span>
-              </div>
-              <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-white backdrop-blur-md border border-white/20">
-                <span>DARWIN BAPTIST CHURCH</span>
-              </div>
+                <span>Two Shows</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 text-white font-extrabold text-xs uppercase tracking-wide drop-shadow">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Darwin Baptist Church</span>
+              </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-3">
+            {/* Buttons */}
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <button
                 type="button"
                 onClick={() => handleOpenTicketModal()}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#EE5D50] hover:bg-[#E34A3C] text-white text-sm sm:text-base font-black uppercase tracking-wider shadow-lg hover:shadow-xl transition transform active:scale-95 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#EE5D50] hover:bg-[#E34A3C] text-white font-black text-base px-8 py-7 rounded-xl shadow-xl hover:scale-105 transition-all cursor-pointer"
               >
-                <Ticket className="w-4 h-4" />
-                <span>GET TICKETS NOW &rsaquo;</span>
+                <Ticket className="w-5 h-5" />
+                <span>Get Tickets Now &rsaquo;</span>
               </button>
               <button
                 type="button"
-                onClick={handleShare}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm sm:text-base font-bold tracking-wide border border-white/25 backdrop-blur-md transition cursor-pointer"
+                onClick={() => handleOpenTicketModal()}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border-2 border-white bg-white/10 backdrop-blur-sm hover:bg-white hover:text-[#152238] text-white font-black text-base px-8 py-7 rounded-xl shadow-md hover:scale-105 transition-all cursor-pointer"
               >
-                <Share2 className="w-4 h-4" />
-                <span>{copiedShare ? "Link Copied!" : "Share Event"}</span>
+                <Heart className="w-5 h-5 text-[#EE5D50] fill-[#EE5D50]" />
+                <span>Donate &rsaquo;</span>
               </button>
             </div>
           </div>
