@@ -1,0 +1,370 @@
+import {
+  MapPin,
+  Calendar,
+  Clock,
+  ChevronRight,
+  ExternalLink,
+  Mail,
+  Globe,
+  Sparkles,
+} from "lucide-react";
+import { EVENT_DETAILS, SCHEDULE_SESSIONS, SPEAKERS, FAQS, type Speaker } from "@/lib/event-data";
+import { RewardsSection, LeaderboardSection, STORIES } from "@/components/FundraiserSections";
+import { ChevronLeft } from "lucide-react";
+import { useState } from "react";
+
+interface EventMainContentProps {
+  onOpenTicketModal: (ticketId?: string) => void;
+  onOpenSpeakerBio: (speaker: Speaker) => void;
+  openFaqIndex: number | null;
+  onToggleFaq: (idx: number) => void;
+}
+
+export function EventMainContent({
+  onOpenTicketModal,
+  onOpenSpeakerBio,
+  openFaqIndex,
+  onToggleFaq,
+}: EventMainContentProps) {
+  const [storyIndex, setStoryIndex] = useState(0);
+
+  return (
+    <div className="lg:col-span-7 space-y-10">
+      {/* Why Participate / Comedy Story Block matching Screenshot 2 */}
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#EE5D50]">
+              WHY WE LAUGH &amp; GIVE
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#EE5D50] tracking-tight mt-1">
+              WHY PARTICIPATE IN SPEAK LIFE?
+            </h2>
+          </div>
+          <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FFF1F0] border border-[#FCA5A5]/60 text-center shrink-0">
+            <div className="px-3 py-1">
+              <div className="text-base font-extrabold text-[#EE5D50]">6:30pm</div>
+              <div className="text-[10px] uppercase font-bold text-slate-500">Early Show</div>
+            </div>
+            <div className="w-px h-8 bg-[#FCA5A5]/60" />
+            <div className="px-3 py-1">
+              <div className="text-base font-extrabold text-[#EE5D50]">8:30pm</div>
+              <div className="text-[10px] uppercase font-bold text-slate-500">Late Show</div>
+            </div>
+            <div className="w-px h-8 bg-[#FCA5A5]/60" />
+            <div className="px-3 py-1">
+              <div className="text-base font-extrabold text-[#EE5D50]">90m</div>
+              <div className="text-[10px] uppercase font-bold text-slate-500">Clean Comedy</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="md:col-span-7 space-y-3.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p>
+              By grabbing tickets to the Speak Life Comedy Fundraiser, you'll be making a real
+              difference for the people in Darwin falling through the gaps: isolated, struggling,
+              and disconnected.
+            </p>
+            <p>
+              Connection matters for everyone. But in a city like Darwin, distance, shift work, and
+              isolation mean many people never walk into a church or pick up the phone. That's why
+              97 Seven exists on the airwaves, day and night.
+            </p>
+            <p className="font-semibold text-slate-800">
+              Every ticket keeps the Careline open, puts a card of hope into someone's hands, and
+              speaks life over Darwin on air.
+            </p>
+
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => onOpenTicketModal()}
+                className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-[#EE5D50] hover:bg-[#E34A3C] text-white font-extrabold text-sm uppercase tracking-wider shadow-sm transition cursor-pointer"
+              >
+                <span>GET TICKETS NOW &rsaquo;</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="md:col-span-5">
+            <div className="relative rounded-2xl overflow-hidden p-2 bg-[#FEF9E7] border border-[#FDE68A] shadow-inner">
+              <img
+                src="https://vibe.filesafe.space/1792120337530491806/attachments/48f07c76-e94e-47fe-aa19-067cd9ab11eb.png"
+                alt="Two friends walking and laughing in Darwin"
+                className="w-full h-auto rounded-xl object-cover shadow-sm aspect-[4/3]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonial Quote Carousel from Screenshot 3 */}
+      <section className="relative rounded-3xl bg-[#1E293B] text-white p-6 sm:p-8 shadow-xl overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="md:col-span-5 flex justify-center">
+            <div className="p-2.5 rounded-3xl bg-[#EE5D50] shadow-lg max-w-[240px] w-full">
+              <img
+                src={STORIES[storyIndex]?.image ?? ""}
+                alt={STORIES[storyIndex]?.author ?? "Community Ambassador"}
+                className="w-full h-auto rounded-2xl object-cover aspect-square"
+              />
+            </div>
+          </div>
+
+          <div className="md:col-span-7 space-y-4">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#FEBA20]">
+              COMMUNITY IMPACT STORY
+            </div>
+            <blockquote className="text-base sm:text-lg lg:text-xl font-extrabold uppercase leading-snug tracking-tight text-white">
+              {STORIES[storyIndex]?.quote}
+            </blockquote>
+            <div className="text-xs font-semibold text-slate-300">
+              — {STORIES[storyIndex]?.author}, {STORIES[storyIndex]?.role}
+            </div>
+
+            <div className="flex items-center justify-between pt-2">
+              <button
+                type="button"
+                onClick={() => onOpenTicketModal()}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#EE5D50] hover:bg-[#E34A3C] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+              >
+                <span>Read More &rsaquo;</span>
+              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setStoryIndex((i) => (i === 0 ? STORIES.length - 1 : i - 1))}
+                  className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
+                  aria-label="Previous story"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                {STORIES.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setStoryIndex(idx)}
+                    className={`h-2 rounded-full transition-all ${
+                      storyIndex === idx ? "w-6 bg-[#EE5D50]" : "w-2 bg-white/30"
+                    }`}
+                    aria-label={`Go to slide ${idx + 1}`}
+                  />
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setStoryIndex((i) => (i === STORIES.length - 1 ? 0 : i + 1))}
+                  className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
+                  aria-label="Next story"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About this event */}
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+        <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FFF1F0] text-[#EE5D50] border border-[#FCA5A5]">
+          {EVENT_DETAILS.tag}
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#1E293B]">
+          About the Speak Life Fundraiser
+        </h2>
+        <div className="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+          {EVENT_DETAILS.aboutText.map((p, idx) => (
+            <p key={idx}>{p}</p>
+          ))}
+        </div>
+      </section>
+
+      {/* Impact Rewards Cards from Screenshot 4 */}
+      <RewardsSection onSelect={onOpenTicketModal} />
+
+      {/* Top Fundraiser Leaderboard from Screenshot 5 */}
+      <LeaderboardSection />
+
+      {/* Comedians Section */}
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-black text-[#1E293B] tracking-tight">Meet The Comedians</h2>
+          <span className="text-xs text-slate-500">Click comedian for bio</span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {SPEAKERS.map((speaker) => (
+            <button
+              key={speaker.id}
+              type="button"
+              onClick={() => onOpenSpeakerBio(speaker)}
+              className="w-full text-left p-3.5 rounded-2xl bg-[#FCF9F6] hover:bg-[#FFF1F0] border border-slate-200 hover:border-[#FCA5A5] transition flex items-center justify-between group cursor-pointer"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <img
+                  src={speaker.image}
+                  alt={speaker.name}
+                  className="w-12 h-12 rounded-full object-cover border-2 border-[#EE5D50]/50 shrink-0 shadow-xs"
+                />
+                <div className="min-w-0">
+                  <h4 className="font-bold text-[#1E293B] text-sm group-hover:text-[#EE5D50] transition truncate">
+                    {speaker.name}
+                  </h4>
+                  <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">{speaker.role}</p>
+                </div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#EE5D50] shrink-0 ml-2 transition" />
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Schedule Section */}
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+        <h2 className="text-2xl font-black text-[#1E293B] tracking-tight">Show Schedule</h2>
+        <div className="space-y-3">
+          {SCHEDULE_SESSIONS.map((session) => (
+            <div
+              key={session.id}
+              className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 p-4 rounded-2xl bg-[#FCF9F6] border border-slate-200"
+            >
+              <div className="text-xs font-bold uppercase tracking-wider text-[#EE5D50] sm:w-44 shrink-0">
+                {session.time}
+              </div>
+              <div>
+                <h4 className="font-bold text-[#1E293B] text-base">{session.title}</h4>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">{session.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Location Section */}
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+        <h2 className="text-2xl font-black text-[#1E293B] tracking-tight">Venue Location</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div className="space-y-2">
+            <h3 className="font-extrabold text-lg text-[#1E293B]">{EVENT_DETAILS.venue}</h3>
+            <p className="text-sm text-slate-500">{EVENT_DETAILS.address}</p>
+            <div className="pt-2">
+              <a
+                href={EVENT_DETAILS.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#EE5D50] hover:text-[#E34A3C] transition"
+              >
+                <span>Get directions on Google Maps</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative aspect-[4/3] group shadow-inner">
+            <div
+              className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+              style={{
+                backgroundImage: `url('https://www.google.com/maps/vt?pb=!1m5!1m4!1i15!2i28293!3i17525!4i256!2m3!1e0!2sm!3i799565400!2m3!1e2!2sspotlit!5i1!3m13!2sen-US!3sUS!5e289!12m5!1e68!2m2!1sset!2sRoadmap!4e2!12m3!1e37!2m1!1ssmartmaps!4e0!5m1!1e3!23i47083502!27m15!299174093m14!14m13!1m8!1m2!1y3224739896423582859!2y10715168315897825036!2s%2Fg%2F1tdg002x!4m2!1x4170644488!2x1308490509!15sgcid%3Abaptist_church!2b0!6b0!8b0!9b0&key=AIzaSyCmL18misQw9KdwqGaw3zHkitj8vG6QF2Y&token=14802')`,
+              }}
+            />
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-9 h-9 rounded-full bg-[#EE5D50] border-2 border-white flex items-center justify-center shadow-lg animate-bounce">
+                <MapPin className="w-4 h-4 text-white" />
+              </div>
+            </div>
+            <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md rounded-xl p-2.5 border border-slate-200 flex items-center justify-between text-xs">
+              <div>
+                <div className="font-bold text-slate-800">Darwin Baptist Church</div>
+                <div className="text-slate-500 text-[11px]">Ludmilla, NT</div>
+              </div>
+              <a
+                href={EVENT_DETAILS.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1 rounded-lg bg-[#EE5D50] text-white font-bold hover:bg-[#E34A3C] transition"
+              >
+                View Map
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Host Section */}
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+        <h2 className="text-2xl font-black text-[#1E293B] tracking-tight">Event Host</h2>
+        <div className="p-5 rounded-2xl bg-[#FCF9F6] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <img
+              src={EVENT_DETAILS.organizer.logo}
+              alt={EVENT_DETAILS.organizer.name}
+              className="w-14 h-14 rounded-full object-cover border border-slate-200 bg-white"
+            />
+            <div>
+              <h3 className="font-extrabold text-[#1E293B] text-base">
+                {EVENT_DETAILS.organizer.name}
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Darwin's Christian Community Radio Station · 97.7 FM
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
+            <a
+              href={`mailto:${EVENT_DETAILS.organizer.email}`}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold transition"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#EE5D50]" />
+              <span>{EVENT_DETAILS.organizer.email}</span>
+            </a>
+            <a
+              href={EVENT_DETAILS.organizer.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold transition"
+            >
+              <Globe className="w-3.5 h-3.5 text-[#EE5D50]" />
+              <span>darwins97seven.com</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+        <h2 className="text-2xl font-black text-[#1E293B] tracking-tight">
+          Frequently Asked Questions
+        </h2>
+        <div className="space-y-2.5">
+          {FAQS.map((faq, idx) => {
+            const isOpen = openFaqIndex === idx;
+            return (
+              <div
+                key={idx}
+                className="rounded-2xl border border-slate-200 bg-[#FCF9F6] overflow-hidden transition"
+              >
+                <button
+                  type="button"
+                  onClick={() => onToggleFaq(idx)}
+                  className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 text-sm font-bold text-slate-800 hover:text-[#EE5D50] transition cursor-pointer"
+                >
+                  <span>{faq.question}</span>
+                  <span className="text-[#EE5D50] text-xl font-bold shrink-0">
+                    {isOpen ? "−" : "+"}
+                  </span>
+                </button>
+                {isOpen && (
+                  <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}

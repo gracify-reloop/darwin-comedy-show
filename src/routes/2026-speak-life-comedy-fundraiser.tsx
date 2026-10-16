@@ -1,30 +1,13 @@
 import { useState, useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  MapPin,
-  Calendar,
-  Share2,
-  Clock,
-  ChevronRight,
-  Check,
-  Ticket,
-  ExternalLink,
-  Mail,
-  Globe,
-  Sparkles,
-} from "lucide-react";
-import {
-  EVENT_DETAILS,
-  SCHEDULE_SESSIONS,
-  TICKETS,
-  SPEAKERS,
-  FAQS,
-  type Speaker,
-} from "@/lib/event-data";
+import { Calendar, Share2, Clock, Ticket, Sparkles, Heart } from "lucide-react";
+import { EVENT_DETAILS, TICKETS, type Speaker } from "@/lib/event-data";
 import { TicketModal } from "@/components/TicketModal";
 import { SpeakerModal } from "@/components/SpeakerModal";
 import { Button } from "@/components/ui/button";
 import { isCheckoutReturn } from "@/integrations/payments";
+import { SupporterTicker } from "@/components/FundraiserSections";
+import { EventMainContent } from "@/components/EventMainContent";
 
 export const Route = createFileRoute("/2026-speak-life-comedy-fundraiser")({
   head: () => ({
@@ -89,356 +72,195 @@ function Index() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B111B] text-[#F2F4F7] antialiased">
-      {/* Hero Banner Section */}
-      <div className="w-full bg-[#080d15] border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-4">
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[16/9] max-h-[500px] w-full bg-[#101828]">
-            {/* Blurry ambient backdrop */}
-            <div
-              className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 scale-105"
-              style={{ backgroundImage: `url(${EVENT_DETAILS.coverImage})` }}
-            />
-            {/* Main banner image */}
+    <div className="min-h-screen bg-[#FCF9F6] text-[#1E293B] antialiased selection:bg-[#EE5D50] selection:text-white">
+      {/* Top Navbar matching screenshot 1 */}
+      <header className="w-full bg-white border-b border-slate-200/80 sticky top-0 z-40 shadow-xs">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+          <a
+            href="https://darwins97seven.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2"
+          >
             <img
-              src={EVENT_DETAILS.coverImage}
-              alt={EVENT_DETAILS.title}
-              className="relative w-full h-full object-cover object-center"
+              src="https://assetsdrm.clientclub.net/images/events-management/gcs_crm-events-production/location/R3WWfPdPV5R9V55l4OmR/events-management/cover-images/2023dc54-20d8-4bb4-8978-74291a7738c6.png?fmt=webp&qlt=80&rsz=fit&wdt=160"
+              alt="Darwin's 97 Seven"
+              className="h-10 w-auto object-contain"
             />
-          </div>
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-[#EE5D50] uppercase ml-1">
+              SPEAK LIFE
+            </span>
+          </a>
 
-          {/* Hero Subbar: Share action */}
-          <div className="flex justify-end items-center pt-3 pb-1">
+          <div className="flex items-center gap-3 sm:gap-4">
             <button
               type="button"
-              onClick={handleShare}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-white/80 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition"
+              onClick={() => handleOpenTicketModal()}
+              className="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full border-2 border-[#1E293B] text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#1E293B] hover:bg-[#1E293B] hover:text-white transition cursor-pointer"
             >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>{copiedShare ? "Link Copied!" : "Share"}</span>
+              Get Tickets
+            </button>
+            <button
+              type="button"
+              onClick={() => handleOpenTicketModal()}
+              className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 py-2.5 rounded-full bg-[#EE5D50] hover:bg-[#E34A3C] text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-sm transition cursor-pointer"
+            >
+              <Heart className="w-4 h-4 fill-white" />
+              <span>Donate &amp; Tickets &rsaquo;</span>
             </button>
           </div>
         </div>
-      </div>
+      </header>
+
+      {/* Hero Section matching Screenshot 1 */}
+      <section className="relative w-full bg-[#0D1624] text-white overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-40 scale-102"
+          style={{
+            backgroundImage: `url('https://vibe.filesafe.space/1792120337530491806/attachments/b02af43b-d92b-4d3d-94e2-73dac03248e5.png')`,
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D1624] via-[#0D1624]/85 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D1624] via-transparent to-black/30" />
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-12 sm:pb-16 z-10">
+          <div className="max-w-2xl space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-white/90 border border-white/20 backdrop-blur-md">
+              <span className="text-[#EE5D50]">❤️</span>
+              <span>SPEAK LIFE APPEAL</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[1.05]">
+              LAUGH. GIVE. <br />
+              <span className="text-[#EE5D50]">SPEAK LIFE</span> <br />
+              <span className="text-[#FEBA20]">OVER DARWIN</span>
+            </h1>
+
+            <p className="text-lg sm:text-xl text-slate-200 font-medium leading-relaxed">
+              Join top Australian comedians for a night of 100% clean comedy, non-stop joy, and
+              purpose to raise funds for Darwin's 97 Seven Careline &amp; Speak Life Appeal.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#EE5D50] text-white shadow-sm">
+                <Calendar className="w-3.5 h-3.5" />
+                <span>SAT 21 NOV · 6:30PM &amp; 8:30PM</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-white backdrop-blur-md border border-white/20">
+                <Clock className="w-3.5 h-3.5" />
+                <span>TWO SHOWS</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-white backdrop-blur-md border border-white/20">
+                <span>DARWIN BAPTIST CHURCH</span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-3">
+              <button
+                type="button"
+                onClick={() => handleOpenTicketModal()}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#EE5D50] hover:bg-[#E34A3C] text-white text-sm sm:text-base font-black uppercase tracking-wider shadow-lg hover:shadow-xl transition transform active:scale-95 cursor-pointer"
+              >
+                <Ticket className="w-4 h-4" />
+                <span>GET TICKETS NOW &rsaquo;</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm sm:text-base font-bold tracking-wide border border-white/25 backdrop-blur-md transition cursor-pointer"
+              >
+                <Share2 className="w-4 h-4" />
+                <span>{copiedShare ? "Link Copied!" : "Share Event"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <SupporterTicker />
+      </section>
 
       {/* Main Content Layout: Two-Column Event Page */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Event details (7 cols on lg) */}
-          <div className="lg:col-span-7 space-y-12">
-            {/* Event Summary & Title */}
-            <section className="space-y-4">
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-white/90 border border-white/15">
-                {EVENT_DETAILS.tag}
-              </div>
+          {/* Left Column */}
+          <EventMainContent
+            onOpenTicketModal={handleOpenTicketModal}
+            onOpenSpeakerBio={(s) => setActiveSpeaker(s)}
+            openFaqIndex={openFaqIndex}
+            onToggleFaq={toggleFaq}
+          />
 
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                {EVENT_DETAILS.title}
-              </h1>
-
-              <p className="text-base text-[#98A2B3] leading-relaxed">{EVENT_DETAILS.headline}</p>
-
-              {/* Host avatar block */}
-              <div className="flex items-center gap-3 pt-2">
-                <img
-                  src={EVENT_DETAILS.organizer.logo}
-                  alt={EVENT_DETAILS.organizer.name}
-                  className="w-10 h-10 rounded-full object-cover border border-white/15 bg-white/5"
-                />
-                <div className="text-sm">
-                  <span className="text-[#7E899D]">Hosted by </span>
-                  <strong className="text-white font-semibold">
-                    {EVENT_DETAILS.organizer.name}
-                  </strong>
-                </div>
-              </div>
-
-              {/* Quick Meta: Venue & Date */}
-              <div className="space-y-2 pt-4 border-t border-white/10 text-sm text-[#98A2B3]">
-                <div className="flex items-center gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#7E899D] shrink-0" />
-                  <span>{EVENT_DETAILS.venue} · Ludmilla, NT</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Calendar className="w-4 h-4 text-[#7E899D] shrink-0" />
-                  <span>{EVENT_DETAILS.dateFormatted}</span>
-                </div>
-              </div>
-            </section>
-
-            {/* About this event */}
-            <section className="space-y-4 pt-6 border-t border-white/10">
-              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                About this event
-              </h2>
-              <div className="space-y-3 text-[#98A2B3] text-sm sm:text-base leading-relaxed">
-                {EVENT_DETAILS.aboutText.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
-              </div>
-            </section>
-
-            {/* Schedule Section */}
-            <section className="space-y-4 pt-6 border-t border-white/10">
-              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Schedule</h2>
-              <div className="space-y-4">
-                {SCHEDULE_SESSIONS.map((session) => (
-                  <div
-                    key={session.id}
-                    className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 p-4 rounded-xl bg-[#101828] border border-white/10"
-                  >
-                    <div className="text-xs font-semibold uppercase tracking-wider text-blue-400 sm:w-44 shrink-0">
-                      {session.time}
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-white text-base">{session.title}</h4>
-                      <p className="text-xs sm:text-sm text-[#98A2B3] mt-1">
-                        {session.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Location & Map */}
-            <section className="space-y-4 pt-6 border-t border-white/10">
-              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Location</h2>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                <div className="space-y-2">
-                  <h3 className="font-bold text-lg text-white">{EVENT_DETAILS.venue}</h3>
-                  <p className="text-sm text-[#98A2B3]">{EVENT_DETAILS.address}</p>
-                  <div className="pt-2">
-                    <a
-                      href={EVENT_DETAILS.directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400 hover:text-blue-300 transition"
-                    >
-                      <span>Get directions</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Interactive-looking Styled Map Preview */}
-                <div className="rounded-xl overflow-hidden border border-white/10 bg-[#161F2D] relative aspect-[4/3] group shadow-inner">
-                  {/* Google maps satellite/road embed graphic */}
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                    style={{
-                      backgroundImage: `url('https://www.google.com/maps/vt?pb=!1m5!1m4!1i15!2i28293!3i17525!4i256!2m3!1e0!2sm!3i799565400!2m3!1e2!2sspotlit!5i1!3m13!2sen-US!3sUS!5e289!12m5!1e68!2m2!1sset!2sRoadmap!4e2!12m3!1e37!2m1!1ssmartmaps!4e0!5m1!1e3!23i47083502!27m15!299174093m14!14m13!1m8!1m2!1y3224739896423582859!2y10715168315897825036!2s%2Fg%2F1tdg002x!4m2!1x4170644488!2x1308490509!15sgcid%3Abaptist_church!2b0!6b0!8b0!9b0&key=AIzaSyCmL18misQw9KdwqGaw3zHkitj8vG6QF2Y&token=14802')`,
-                    }}
-                  />
-                  {/* Map Pin marker badge */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="flex flex-col items-center animate-bounce">
-                      <div className="w-8 h-8 rounded-full bg-blue-600 border-2 border-white flex items-center justify-center shadow-lg">
-                        <MapPin className="w-4 h-4 text-white" />
-                      </div>
-                    </div>
-                  </div>
-                  {/* Map overlay card */}
-                  <div className="absolute bottom-3 left-3 right-3 bg-[#0B111B]/90 backdrop-blur-md rounded-lg p-2.5 border border-white/10 flex items-center justify-between text-xs">
-                    <div>
-                      <div className="font-semibold text-white">Darwin Baptist Church</div>
-                      <div className="text-[#98A2B3] text-[11px]">Ludmilla, NT</div>
-                    </div>
-                    <a
-                      href={EVENT_DETAILS.directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-2.5 py-1 rounded bg-blue-600 text-white font-medium hover:bg-blue-500 transition"
-                    >
-                      View Map
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Performers / Speakers */}
-            <section className="space-y-4 pt-6 border-t border-white/10">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  Performers
-                </h2>
-                <span className="text-xs text-[#98A2B3]">Click any comedian for bio</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {SPEAKERS.map((speaker) => (
-                  <button
-                    key={speaker.id}
-                    type="button"
-                    onClick={() => setActiveSpeaker(speaker)}
-                    className="w-full text-left p-3.5 rounded-xl bg-[#101828] hover:bg-[#161F2D] border border-white/10 hover:border-white/20 transition flex items-center justify-between group"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <img
-                        src={speaker.image}
-                        alt={speaker.name}
-                        className="w-12 h-12 rounded-full object-cover border border-white/15 shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <h4 className="font-semibold text-white text-sm group-hover:text-blue-400 transition truncate">
-                          {speaker.name}
-                        </h4>
-                        <p className="text-xs text-[#98A2B3] line-clamp-1 mt-0.5">{speaker.role}</p>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-[#7E899D] group-hover:text-white shrink-0 ml-2" />
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            {/* Hosted by section */}
-            <section className="space-y-4 pt-6 border-t border-white/10">
-              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Hosted by</h2>
-              <div className="p-5 rounded-xl bg-[#101828] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                  <img
-                    src={EVENT_DETAILS.organizer.logo}
-                    alt={EVENT_DETAILS.organizer.name}
-                    className="w-14 h-14 rounded-full object-cover border border-white/15 bg-white/5"
-                  />
-                  <div>
-                    <h3 className="font-bold text-white text-base">
-                      {EVENT_DETAILS.organizer.name}
-                    </h3>
-                    <p className="text-xs text-[#98A2B3] mt-0.5">
-                      Darwin's Christian Community Radio Station
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 text-xs">
-                  <a
-                    href={`mailto:${EVENT_DETAILS.organizer.email}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/90 transition"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    <span>{EVENT_DETAILS.organizer.email}</span>
-                  </a>
-                  <a
-                    href={EVENT_DETAILS.organizer.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/90 transition"
-                  >
-                    <Globe className="w-3.5 h-3.5" />
-                    <span>darwins97seven.com</span>
-                  </a>
-                </div>
-              </div>
-            </section>
-
-            {/* Frequently Asked Questions */}
-            <section className="space-y-4 pt-6 border-t border-white/10">
-              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Frequently asked questions
-              </h2>
-
-              <div className="space-y-2">
-                {FAQS.map((faq, idx) => {
-                  const isOpen = openFaqIndex === idx;
-                  return (
-                    <div
-                      key={idx}
-                      className="rounded-xl border border-white/10 bg-[#101828] overflow-hidden transition"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleFaq(idx)}
-                        className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 text-sm font-semibold text-white hover:text-blue-300 transition"
-                      >
-                        <span>{faq.question}</span>
-                        <span className="text-[#7E899D] text-lg font-light shrink-0">
-                          {isOpen ? "−" : "+"}
-                        </span>
-                      </button>
-
-                      {isOpen && (
-                        <div className="px-5 pb-4 text-xs sm:text-sm text-[#98A2B3] leading-relaxed border-t border-white/5 pt-3">
-                          {faq.answer}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          </div>
-
-          {/* Right Column: Sticky Ticket Selection & Checkout Card (5 cols on lg) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-8 space-y-6">
-            {/* Top Registration summary card */}
-            <div className="rounded-2xl bg-[#101828] border border-white/10 p-6 shadow-xl space-y-5">
+          {/* Right Column: Sticky Ticket Selection Card (5 cols on lg) */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+            {/* Top Registration Summary Card */}
+            <div className="rounded-3xl bg-white border-2 border-[#1E293B] p-6 shadow-xl space-y-5">
               <div className="flex items-baseline justify-between">
                 <div>
-                  <div className="text-xs uppercase tracking-wider font-semibold text-[#98A2B3]">
-                    Registration
+                  <div className="text-xs uppercase tracking-wider font-extrabold text-[#EE5D50]">
+                    TICKET REGISTRATION
                   </div>
-                  <div className="text-2xl font-extrabold text-white mt-1">
+                  <div className="text-3xl font-black text-[#1E293B] mt-1">
                     {EVENT_DETAILS.priceRange}
                   </div>
                 </div>
-                <span className="text-xs text-blue-400 font-medium bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 rounded-full">
-                  100% Tax Deductible
+                <span className="text-xs text-[#EE5D50] font-extrabold bg-[#FFF1F0] border border-[#FCA5A5] px-3 py-1 rounded-full">
+                  100% Fundraiser
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-[#98A2B3]">
-                <Clock className="w-3.5 h-3.5" />
-                <span>{EVENT_DETAILS.dateShort}</span>
+              <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
+                <Clock className="w-3.5 h-3.5 text-[#EE5D50]" />
+                <span>{EVENT_DETAILS.dateShort} · Darwin Baptist Church</span>
               </div>
 
               <Button
                 onClick={() => handleOpenTicketModal()}
-                className="w-full py-6 text-base font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-lg transition"
+                className="w-full py-6 text-base font-black uppercase tracking-wider bg-[#EE5D50] hover:bg-[#E34A3C] text-white rounded-2xl shadow-lg transition cursor-pointer"
               >
                 <Ticket className="w-5 h-5 mr-2" />
-                Get tickets
+                GET TICKETS NOW &rsaquo;
               </Button>
 
-              <div className="text-center text-xs text-[#7E899D]">Hosted by Darwin's 97 Seven</div>
+              <div className="text-center text-xs text-slate-500 font-medium">
+                Hosted by Darwin's 97 Seven · Careline Prayer Appeal
+              </div>
             </div>
 
-            {/* Ticket Options List (Matching Screenshot) */}
+            {/* Ticket Options List matching screenshot cards */}
             <div className="space-y-3">
               <div className="flex items-center justify-between px-1">
-                <h3 className="text-lg font-bold text-white tracking-tight">Tickets</h3>
-                <span className="text-xs text-[#98A2B3]">Choose session</span>
+                <h3 className="text-lg font-black text-[#1E293B] tracking-tight">
+                  Available Passes
+                </h3>
+                <span className="text-xs text-slate-500 font-medium">Select to book</span>
               </div>
 
               <div className="space-y-3">
                 {TICKETS.map((ticket) => (
                   <div
                     key={ticket.id}
-                    className="rounded-xl bg-[#101828] border border-white/10 p-4 hover:border-white/20 transition flex items-center justify-between gap-4"
+                    className="rounded-2xl bg-white border border-slate-200 p-4 hover:border-[#EE5D50] shadow-sm transition flex items-center justify-between gap-4"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <h4 className="font-semibold text-white text-sm">{ticket.name}</h4>
+                        <h4 className="font-extrabold text-[#1E293B] text-sm">{ticket.name}</h4>
                         {ticket.badge && (
-                          <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FEF9E7] text-[#1E293B] border border-[#FDE68A]">
                             {ticket.badge}
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-[#98A2B3]">{ticket.sessionTime}</div>
+                      <div className="text-xs text-slate-500">{ticket.sessionTime}</div>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <div className="font-bold text-white text-sm sm:text-base">
+                      <div className="font-black text-[#1E293B] text-sm sm:text-base">
                         {ticket.formattedPrice}
                       </div>
                       <Button
                         size="sm"
                         onClick={() => handleOpenTicketModal(ticket.id)}
-                        className="bg-blue-600 hover:bg-blue-500 text-white text-xs px-3.5 py-1.5 h-auto rounded-lg"
+                        className="bg-[#EE5D50] hover:bg-[#E34A3C] text-white text-xs font-bold px-3.5 py-1.5 h-auto rounded-xl cursor-pointer"
                       >
                         Select
                       </Button>
@@ -449,30 +271,33 @@ function Index() {
             </div>
 
             {/* Reassurance banner */}
-            <div className="rounded-xl bg-[#161F2D]/60 border border-white/5 p-4 text-xs text-[#98A2B3] space-y-2">
-              <div className="flex items-center gap-2 text-white font-semibold">
-                <Sparkles className="w-4 h-4 text-blue-400" />
-                <span>100% Clean Comedy Promise</span>
+            <div className="rounded-2xl bg-[#FFF1F0] border border-[#FCA5A5]/60 p-4 text-xs text-slate-700 space-y-2">
+              <div className="flex items-center gap-2 text-[#EE5D50] font-extrabold">
+                <Sparkles className="w-4 h-4 text-[#EE5D50]" />
+                <span>100% Clean Comedy Guarantee</span>
               </div>
               <p className="leading-relaxed">
-                Great laughs with zero crude language. Perfect for families, youth groups, couples,
-                and seniors.
+                Great laughs with zero crude language. Suitable for teenagers, couples, seniors, and
+                church communities.
               </p>
             </div>
           </div>
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="w-full border-t border-white/10 bg-[#080d15] py-8 text-center text-xs text-[#7E899D]">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>Hosted by Darwin's 97 Seven · Supporting the Speak Life Appeal</p>
+      {/* Footer matching screenshot aesthetic */}
+      <footer className="w-full border-t border-slate-200 bg-[#0D1624] text-white py-10 text-xs">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="text-lg font-black tracking-tight text-[#EE5D50]">SPEAK LIFE</span>
+            <span className="text-slate-400">· Darwin's 97 Seven Radio &amp; Careline</span>
+          </div>
           <div className="flex items-center gap-4">
             <a
               href="https://darwins97seven.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition"
+              className="text-slate-300 hover:text-white transition"
             >
               darwins97seven.com
             </a>
@@ -480,9 +305,9 @@ function Index() {
             <button
               type="button"
               onClick={() => handleOpenTicketModal()}
-              className="text-blue-400 hover:text-blue-300 font-medium transition"
+              className="text-[#EE5D50] hover:underline font-bold transition cursor-pointer"
             >
-              Get Tickets
+              Book Tickets
             </button>
           </div>
         </div>
