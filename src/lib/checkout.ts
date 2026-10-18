@@ -9,8 +9,8 @@ export const CONTACT_KEY = "vibe.checkout.contact.v1";
 
 export type ScheduleSession = (typeof SCHEDULE_SESSIONS)[number];
 
-const aud = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" });
-export const formatAUD = (n: number) => aud.format(n);
+export const formatAUD = (n: number) =>
+  `$${new Intl.NumberFormat("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;
 
 export const tierOf = (ticketId: string): Tier => (ticketId.startsWith("vip") ? "vip" : "standard");
 

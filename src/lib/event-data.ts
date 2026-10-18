@@ -42,7 +42,7 @@ export const EVENT_DETAILS = {
     "A night of non-stop laughter, joy, and purpose in Darwin! Join top-tier national comedians for a 100% clean comedy show raising funds for Darwin's 97 Seven Speak Life Appeal. Two shows, pick your time.",
     "There is an early show at 6:30pm for those who need an early bed time and an 8:30pm late show for the night owls.",
   ],
-  priceRange: "A$35 – A$48.85",
+  priceRange: "$35 – $48.85",
 };
 
 export const SCHEDULE_SESSIONS = [
@@ -70,7 +70,7 @@ export const TICKETS: TicketType[] = [
     session: "early",
     sessionTime: "6:30 PM – 8:00 PM",
     price: 35.0,
-    formattedPrice: "A$35.00",
+    formattedPrice: "$35.00",
     description: "",
     features: [
       "Full 90-minute clean comedy showcase",
@@ -86,7 +86,7 @@ export const TICKETS: TicketType[] = [
     sessionTime: "8:30 PM – 10:00 PM",
     badge: "Late Show",
     price: 35.0,
-    formattedPrice: "A$35.00",
+    formattedPrice: "$35.00",
     description: "General admission seating for the 8:30 PM Late Show.",
     features: [
       "Full 90-minute clean comedy showcase",
@@ -102,7 +102,7 @@ export const TICKETS: TicketType[] = [
     sessionTime: "6:30 PM – 8:00 PM",
     badge: "VIP Perks",
     price: 48.85,
-    formattedPrice: "A$48.85",
+    formattedPrice: "$48.85",
     description: "",
     features: [
       "Priority seating",
@@ -118,7 +118,7 @@ export const TICKETS: TicketType[] = [
     sessionTime: "8:30 PM – 10:00 PM",
     badge: "VIP Perks",
     price: 48.85,
-    formattedPrice: "A$48.85",
+    formattedPrice: "$48.85",
     description: "",
     features: [
       "Priority seating",
