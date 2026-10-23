@@ -174,7 +174,8 @@ function Index() {
 
               {/* Subline */}
               <p className="text-base sm:text-lg md:text-xl font-bold text-white/90 leading-snug max-w-xl mx-auto lg:mx-0 drop-shadow-md">
-                Join top Australian comedians for a night of 100% clean comedy, non-stop joy, and purpose to raise funds for Darwin's 97 Seven Speak Life Appeal.
+                Join top Australian comedians for a night of 100% clean comedy, non-stop joy, and
+                purpose to raise funds for Darwin's 97 Seven Speak Life Appeal.
               </p>
 
               {/* Framed Comedians Image (Mobile & Tablet: centered card between subline & pills) */}
