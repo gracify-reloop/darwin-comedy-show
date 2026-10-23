@@ -18,21 +18,24 @@ export const Route = createFileRoute("/2026-speak-life-comedy-fundraiser")({
         content:
           "A night of non-stop laughter, joy, and purpose in Darwin! 100% clean comedy shows raising funds for Darwin's 97 Seven Speak Life Appeal. Sat, Nov 21 at Darwin Baptist Church.",
       },
-      { property: "og:title", content: "Speak Life Comedy Fundraiser" },
+      {
+        property: "og:title",
+        content: "2026 Speak Life Comedy Fundraiser Tickets | Darwin's 97 Seven",
+      },
       {
         property: "og:description",
         content:
-          "A night of non-stop laughter, joy, and purpose in Darwin! 100% clean comedy shows raising funds for Darwin's 97 Seven Speak Life Appeal.",
+          "A night of non-stop laughter, joy, and purpose in Darwin! 100% clean comedy shows raising funds for Darwin's 97 Seven Speak Life Appeal. Sat, Nov 21 at Darwin Baptist Church.",
       },
       {
         property: "og:image",
         content:
-          "https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg?v=20261016",
+          "https://vibe.filesafe.space/1792120337530491806/attachments/4d024dca-e508-4ac2-bd60-860b4acc8122.png",
       },
       {
         name: "twitter:image",
         content:
-          "https://vibe.filesafe.space/1792120337530491806/attachments/aac215b2-8d04-4d00-a565-02633d14622f.jpg?v=20261016",
+          "https://vibe.filesafe.space/1792120337530491806/attachments/4d024dca-e508-4ac2-bd60-860b4acc8122.png",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
