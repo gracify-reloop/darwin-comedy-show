@@ -7,6 +7,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Heart, Sparkles } from "lucide-react";
+import { withUtm } from "@/lib/utm";
 
 interface DonationModalProps {
   isOpen: boolean;
@@ -97,12 +98,15 @@ export const DonationModal: React.FC<DonationModalProps> = ({ isOpen, onClose })
           </div>
 
           {/* Embedded form: remounts with the tab via key.
-              Height = what the form reports (button bottom + fixed gap).
-              Fallback height classes while measurement arrives. */}
+              UTM/click-id params are appended to the iframe src so the form's
+              hidden opportunity fields (utm_source, utm_medium, …, fbclid,
+              gclid) populate on submission. Height = what the form reports
+              (button bottom + fixed gap). Fallback height classes while the
+              measurement arrives. */}
           <iframe
             ref={iframeRef}
             key={donationFrequency}
-            src={form.url}
+            src={withUtm(form.url)}
             title={form.title}
             scrolling="no"
             className="block w-full border-0 overflow-hidden min-h-[900px] h-[1550px] min-[500px]:h-[1350px] md:h-[1250px] transition-[height] duration-200 rounded-xl"

@@ -1,7 +1,10 @@
 // CRM external form tracking for the ticket registration form.
 // Fired from the ticket wizard's contact step (see src/components/TicketModal.tsx)
 // once contact details validate. Sales themselves are tracked server-side via the
-// Stripe webhook; this reports the lead/contact to the CRM.
+// Stripe webhook; this reports the lead/contact to the CRM. UTM/click-id
+// attribution captured on first visit is folded into the payload so the
+// resulting Opportunity carries the campaign/source fields.
+import { getUtm } from "@/lib/utm";
 
 // trackingPayload.formData/formLabels are only for standard CRM field keys.
 // Non-standard/custom fields must go through customFields/fileFields/imageDataFields
@@ -115,33 +118,55 @@ export function trackTicketLead(contact: LeadContact): void {
   const firstName = parts[0] ?? "";
   const lastName = parts.slice(1).join(" ");
 
+  // Fold in first-visit UTM/click-id attribution so the resulting
+  // Opportunity carries campaign/source fields.
+  const utm = getUtm();
+  const utmLabels: Record<string, string> = {
+    utm_source: "UTM Source",
+    utm_medium: "UTM Medium",
+    utm_campaign: "UTM Campaign",
+    utm_content: "UTM Content",
+    utm_term: "UTM Term",
+    fbclid: "Facebook Click ID",
+    gclid: "Google Click ID",
+  };
+
+  const formData: Record<string, unknown> = {
+    first_name: firstName,
+    last_name: lastName,
+    email: contact.email.trim(),
+    phone: contact.phone.trim(),
+    address: contact.line1.trim(),
+    city: contact.city.trim(),
+    state: contact.state.trim(),
+    country: contact.country.trim(),
+    postal_code: contact.postcode.trim(),
+  };
+  const formLabels: Record<string, string> = {
+    first_name: "First name",
+    last_name: "Last name",
+    email: "Email",
+    phone: "Phone",
+    address: "Address line 1",
+    city: "Suburb / City",
+    state: "State",
+    country: "Country",
+    postal_code: "Post code",
+  };
+  for (const [k, v] of Object.entries(utm)) {
+    if (typeof v === "string" && v.length > 0) {
+      formData[k] = v;
+      formLabels[k] = utmLabels[k] ?? k;
+    }
+  }
+
   const trackingPayload = {
     type: "external_form_submission",
     timestamp: Date.now(),
     // Do not change after publish — stable slug for workflow Form filter (use formName for display renames)
     formId: "ticket-registration",
-    formData: {
-      first_name: firstName,
-      last_name: lastName,
-      email: contact.email.trim(),
-      phone: contact.phone.trim(),
-      address: contact.line1.trim(),
-      city: contact.city.trim(),
-      state: contact.state.trim(),
-      country: contact.country.trim(),
-      postal_code: contact.postcode.trim(),
-    },
-    formLabels: {
-      first_name: "First name",
-      last_name: "Last name",
-      email: "Email",
-      phone: "Phone",
-      address: "Address line 1",
-      city: "Suburb / City",
-      state: "State",
-      country: "Country",
-      postal_code: "Post code",
-    },
+    formData,
+    formLabels,
     url: window.location.href,
     title: document.title,
     path: window.location.pathname,

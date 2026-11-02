@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportVibeError } from "../lib/vibe-error-reporting";
 import { initAffiliate } from "../lib/affiliate";
+import { captureUtm } from "../lib/utm";
 
 function NotFoundComponent() {
   return (
@@ -155,10 +156,13 @@ fbq('track', 'PageView');`,
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/30 selection:text-foreground">
         {children}
         <Scripts />
-        {/* LeadConnector external page-visit tracking — loads on every page. */}
+        {/* LeadConnector external page-visit + iframe form tracking — loads on every page.
+            data-iframe-tracking="true" enables the parent to relay UTM/session data
+            to embedded CRM form iframes (donation modal). */}
         <script
           src="https://l.darwins97seven.com/js/external-tracking.js"
           data-tracking-id="tk_7f2198044dd84c679b6d0736fd172ae3"
+          data-iframe-tracking="true"
         />
       </body>
     </html>
@@ -170,9 +174,12 @@ function RootComponent() {
 
   // Boot the affiliate tracker once on the client. am.js loads async and
   // exposes window.affiliateManager; lead capture fires from the ticket
-  // form's contact step (see src/lib/affiliate.ts).
+  // form's contact step (see src/lib/affiliate.ts). Also capture first-visit
+  // UTM/click-id attribution so embedded CRM form iframes populate their
+  // hidden opportunity fields.
   useEffect(() => {
     initAffiliate();
+    captureUtm();
   }, []);
 
   return (
