@@ -127,97 +127,14 @@ export interface CartDetails {
 }
 
 /**
- * Report the ticket-registration contact submission to the CRM. Browser-only;
- * silently no-ops on the server during SSR.
- */
-export function trackTicketLead(contact: LeadContact): void {
-  if (typeof window === "undefined") return;
-
-  const parts = contact.name.trim().split(/\s+/);
-  const firstName = parts[0] ?? "";
-  const lastName = parts.slice(1).join(" ");
-
-  // Fold in first-visit UTM/click-id attribution so the resulting
-  // Opportunity carries campaign/source fields.
-  const utm = getUtm();
-  const utmLabels: Record<string, string> = {
-    utm_source: "UTM Source",
-    utm_medium: "UTM Medium",
-    utm_campaign: "UTM Campaign",
-    utm_content: "UTM Content",
-    utm_term: "UTM Term",
-    fbclid: "Facebook Click ID",
-    gclid: "Google Click ID",
-  };
-
-  const formData: Record<string, unknown> = {
-    first_name: firstName,
-    last_name: lastName,
-    email: contact.email.trim(),
-    phone: contact.phone.trim(),
-    address: contact.line1.trim(),
-    city: contact.city.trim(),
-    state: contact.state.trim(),
-    country: contact.country.trim(),
-    postal_code: contact.postcode.trim(),
-  };
-  const formLabels: Record<string, string> = {
-    first_name: "First name",
-    last_name: "Last name",
-    email: "Email",
-    phone: "Phone",
-    address: "Address line 1",
-    city: "Suburb / City",
-    state: "State",
-    country: "Country",
-    postal_code: "Post code",
-  };
-  for (const [k, v] of Object.entries(utm)) {
-    if (typeof v === "string" && v.length > 0) {
-      formData[k] = v;
-      formLabels[k] = utmLabels[k] ?? k;
-    }
-  }
-
-  const trackingPayload = {
-    type: "external_form_submission",
-    timestamp: Date.now(),
-    // Do not change after publish — stable slug for workflow Form filter (use formName for display renames)
-    formId: "ticket-registration",
-    formData,
-    formLabels,
-    url: window.location.href,
-    title: document.title,
-    path: window.location.pathname,
-    userAgent: navigator.userAgent,
-    trackingId: TRACKING_ID,
-    locationId: LOCATION_ID,
-    projectId: PROJECT_ID,
-    sessionId: getTrackingSessionId(),
-    properties: {
-      deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
-      source: "ai_studio",
-      projectId: PROJECT_ID,
-      formName: "Ticket Registration",
-    },
-  };
-
-  try {
-    postTrackingEvent(trackingPayload);
-  } catch {
-    /* tracking failures must never block checkout */
-  }
-}
-
-/**
  * Report the cart state to the CRM so an abandoned-cart follow-up can be
  * triggered. Sends the contact details (creating/updating a contact) plus
- * the cart contents as custom fields. Browser-only; no-ops on the server.
+ * the cart contents as custom fields under the "Ticket Registration" formId
+ * so workflows triggering on "Ticket Registration" capture both the contact
+ * and the cart details.
  *
  * Fires when the Details step validates (status "Started") and again when
- * the modal is closed before payment completes (status "Abandoned"). The
- * server-side Stripe webhook marks the sale, which the workflow can use to
- * flip the status to "Completed".
+ * the modal is closed before payment completes (status "Abandoned").
  */
 export function trackCartCapture(contact: LeadContact, cart: CartDetails): void {
   if (typeof window === "undefined") return;
@@ -275,8 +192,9 @@ export function trackCartCapture(contact: LeadContact, cart: CartDetails): void 
   const trackingPayload = {
     type: "external_form_submission",
     timestamp: Date.now(),
-    // Stable slug for the cart-capture form; the workflow Form filter keys on this.
-    formId: "ticket-cart-capture",
+    // Keep formId as "ticket-registration" so the submission matches the
+    // "Ticket Registration" form in CRM workflow triggers.
+    formId: "ticket-registration",
     formData,
     formLabels,
     url: window.location.href,
@@ -291,7 +209,7 @@ export function trackCartCapture(contact: LeadContact, cart: CartDetails): void 
       deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
       source: "ai_studio",
       projectId: PROJECT_ID,
-      formName: "Ticket Cart Capture",
+      formName: "Ticket Registration",
     },
   };
 

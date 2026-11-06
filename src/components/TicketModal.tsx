@@ -18,7 +18,7 @@ import {
   type OrderLine,
 } from "@/lib/checkout";
 import { trackLead } from "@/lib/affiliate";
-import { trackTicketLead, trackCartCapture, type CartDetails } from "@/lib/lead-tracking";
+import { trackCartCapture, type CartDetails } from "@/lib/lead-tracking";
 import { StepIndicator } from "@/components/ticket-modal/StepIndicator";
 import { ShowStep } from "@/components/ticket-modal/ShowStep";
 import { TicketsStep } from "@/components/ticket-modal/TicketsStep";
@@ -200,13 +200,12 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
       setShowErrors(true);
       if (Object.keys(e).length > 0) return;
       persistSelection();
-      // Report the lead to the affiliate manager and CRM once contact
-      // details are captured. Sales are tracked server-side via the
-      // Stripe webhook.
+      // Report the lead to the affiliate manager once contact details validate.
+      // Sales are tracked server-side via the Stripe webhook.
       trackLead({ name: contact.name, email: contact.email });
-      trackTicketLead(contact);
-      // Capture the cart as "Started" so an abandoned-cart workflow can
-      // follow up if the buyer never completes payment. De-duped per session.
+      // Capture the cart as "Started" under the "Ticket Registration" form submission
+      // so your workflow triggering on "Ticket Registration" captures the contact,
+      // all contact fields, UTM parameters, and the cart details.
       if (!cartCapturedRef.current) {
         const cart = buildCart("Started");
         if (cart) {
