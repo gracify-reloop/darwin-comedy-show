@@ -18,7 +18,7 @@ import {
   type OrderLine,
 } from "@/lib/checkout";
 import { trackLead } from "@/lib/affiliate";
-import { trackTicketLead } from "@/lib/lead-tracking";
+import { trackTicketLead, trackCartCapture, type CartDetails } from "@/lib/lead-tracking";
 import { StepIndicator } from "@/components/ticket-modal/StepIndicator";
 import { ShowStep } from "@/components/ticket-modal/ShowStep";
 import { TicketsStep } from "@/components/ticket-modal/TicketsStep";
@@ -46,6 +46,13 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
   const [errors, setErrors] = useState<Partial<Record<keyof Contact, string>>>({});
   const [showErrors, setShowErrors] = useState(false);
   const initializedRef = useRef(false);
+  // True once the Pay step's checkout reports a successful payment; used to
+  // distinguish a genuine abandonment (closed before paying) from a completed
+  // purchase when the modal closes.
+  const paidRef = useRef(false);
+  // True once a "Started" cart-capture event has been sent for this session, so
+  // we don't duplicate it on every Details re-validation.
+  const cartCapturedRef = useRef(false);
 
   const stdTicket = show ? tierTicket(show, "standard") : null;
   const vipTicket = show ? tierTicket(show, "vip") : null;
@@ -60,6 +67,18 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
   const contactValid = Object.keys(validateContact(contact)).length === 0;
   const session = show ? (SCHEDULE_SESSIONS.find((s) => s.id === show) ?? null) : null;
   const selectionKey = JSON.stringify(lines);
+
+  // Build the cart details payload for CRM abandoned-cart capture.
+  const buildCart = (status: CartDetails["status"]): CartDetails | null => {
+    if (!session || lines.length === 0) return null;
+    return {
+      showTitle: session.title,
+      lines: lines.map((l) => ({ name: l.name, qty: l.qty, price: l.price })),
+      totalTickets,
+      subtotal,
+      status,
+    };
+  };
 
   const persistSelection = () => {
     if (!show) return;
@@ -186,6 +205,15 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
       // Stripe webhook.
       trackLead({ name: contact.name, email: contact.email });
       trackTicketLead(contact);
+      // Capture the cart as "Started" so an abandoned-cart workflow can
+      // follow up if the buyer never completes payment. De-duped per session.
+      if (!cartCapturedRef.current) {
+        const cart = buildCart("Started");
+        if (cart) {
+          trackCartCapture(contact, cart);
+          cartCapturedRef.current = true;
+        }
+      }
       advance(4);
       return;
     }
@@ -206,7 +234,24 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
     step === 3 ? "Review order" : step === 4 ? "Continue to payment" : "Continue";
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          // If the buyer closes the form before completing payment, mark the
+          // cart as abandoned so the CRM workflow can follow up. Only fires
+          // if a "Started" capture was previously sent (we have a contact +
+          // cart) and the purchase never completed.
+          if (!paidRef.current && cartCapturedRef.current && contact.email.trim()) {
+            const cart = buildCart("Abandoned");
+            if (cart) trackCartCapture(contact, cart);
+          }
+          cartCapturedRef.current = false;
+          paidRef.current = false;
+          onClose();
+        }
+      }}
+    >
       <DialogContent className="max-w-2xl border-slate-200 bg-white text-slate-800 p-0 overflow-hidden sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl">
         {/* Header matching screenshot styling: Appeal header with heart badge, dark blue bold title, clean subtitle */}
         <div className="bg-white border-b border-slate-100 p-6 sm:p-7 pb-5">
@@ -247,7 +292,14 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
               errors={errors}
             />
           )}
-          {step === 5 && session && <PaymentStep selectionKey={selectionKey} />}
+          {step === 5 && session && (
+            <PaymentStep
+              selectionKey={selectionKey}
+              onPaid={() => {
+                paidRef.current = true;
+              }}
+            />
+          )}
         </div>
 
         {/* Footer nav */}

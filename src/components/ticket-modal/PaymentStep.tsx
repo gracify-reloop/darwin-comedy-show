@@ -6,9 +6,10 @@ import { trackLead } from "@/lib/affiliate";
 
 interface PaymentStepProps {
   selectionKey: string;
+  onPaid?: () => void;
 }
 
-export function PaymentStep({ selectionKey }: PaymentStepProps) {
+export function PaymentStep({ selectionKey, onPaid }: PaymentStepProps) {
   const [coupon, setCoupon] = useState("");
   const [applied, setApplied] = useState(false);
 
@@ -20,6 +21,7 @@ export function PaymentStep({ selectionKey }: PaymentStepProps) {
     if (buyer?.email) {
       trackLead({ name: buyer.name, email: buyer.email });
     }
+    onPaid?.();
   };
 
   return (

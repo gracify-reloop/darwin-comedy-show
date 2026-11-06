@@ -107,6 +107,25 @@ interface LeadContact {
   country: string;
 }
 
+// Custom-field IDs returned by register_custom_field for the cart details
+// that are not standard CRM fields. Standard fields (name/email/phone/address
+// + UTM/click-ids) are sent via formData; these go through customFields.
+const CART_FIELD = {
+  show: "TrTJXnjWyARTNPliutvs", // Show Selected (TEXT)
+  selection: "tOJEsfApTCDiL5JViMIP", // Ticket Selection (LARGE_TEXT)
+  totalTickets: "v7lLjFzKfZKl5kqd1GwD", // Total Tickets (NUMERICAL)
+  subtotal: "EU5qyiJriFYWVWKnN6ea", // Cart Subtotal (MONETORY)
+  status: "p4sP53RqAuOFhPFOEKK3", // Cart Status (SINGLE_OPTIONS)
+} as const;
+
+export interface CartDetails {
+  showTitle: string;
+  lines: { name: string; qty: number; price: number }[];
+  totalTickets: number;
+  subtotal: number;
+  status: "Started" | "Abandoned" | "Completed";
+}
+
 /**
  * Report the ticket-registration contact submission to the CRM. Browser-only;
  * silently no-ops on the server during SSR.
@@ -189,3 +208,107 @@ export function trackTicketLead(contact: LeadContact): void {
     /* tracking failures must never block checkout */
   }
 }
+
+/**
+ * Report the cart state to the CRM so an abandoned-cart follow-up can be
+ * triggered. Sends the contact details (creating/updating a contact) plus
+ * the cart contents as custom fields. Browser-only; no-ops on the server.
+ *
+ * Fires when the Details step validates (status "Started") and again when
+ * the modal is closed before payment completes (status "Abandoned"). The
+ * server-side Stripe webhook marks the sale, which the workflow can use to
+ * flip the status to "Completed".
+ */
+export function trackCartCapture(contact: LeadContact, cart: CartDetails): void {
+  if (typeof window === "undefined") return;
+  const email = contact.email.trim();
+  if (!email) return; // email is the contact match key
+
+  const parts = contact.name.trim().split(/\s+/);
+  const firstName = parts[0] ?? "";
+  const lastName = parts.slice(1).join(" ");
+
+  const utm = getUtm();
+  const utmLabels: Record<string, string> = {
+    utm_source: "UTM Source",
+    utm_medium: "UTM Medium",
+    utm_campaign: "UTM Campaign",
+    utm_content: "UTM Content",
+    utm_term: "UTM Term",
+    fbclid: "Facebook Click ID",
+    gclid: "Google Click ID",
+  };
+
+  const formData: Record<string, unknown> = {
+    first_name: firstName,
+    last_name: lastName,
+    email,
+    phone: contact.phone.trim(),
+    address: contact.line1.trim(),
+    city: contact.city.trim(),
+    state: contact.state.trim(),
+    country: contact.country.trim(),
+    postal_code: contact.postcode.trim(),
+  };
+  const formLabels: Record<string, string> = {
+    first_name: "First name",
+    last_name: "Last name",
+    email: "Email",
+    phone: "Phone",
+    address: "Address line 1",
+    city: "Suburb / City",
+    state: "State",
+    country: "Country",
+    postal_code: "Post code",
+  };
+  for (const [k, v] of Object.entries(utm)) {
+    if (typeof v === "string" && v.length > 0) {
+      formData[k] = v;
+      formLabels[k] = utmLabels[k] ?? k;
+    }
+  }
+
+  const selectionText = cart.lines
+    .map((l) => `${l.qty} × ${l.name} (${formatMoney(l.price)})`)
+    .join("\n");
+
+  const trackingPayload = {
+    type: "external_form_submission",
+    timestamp: Date.now(),
+    // Stable slug for the cart-capture form; the workflow Form filter keys on this.
+    formId: "ticket-cart-capture",
+    formData,
+    formLabels,
+    url: window.location.href,
+    title: document.title,
+    path: window.location.pathname,
+    userAgent: navigator.userAgent,
+    trackingId: TRACKING_ID,
+    locationId: LOCATION_ID,
+    projectId: PROJECT_ID,
+    sessionId: getTrackingSessionId(),
+    properties: {
+      deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
+      source: "ai_studio",
+      projectId: PROJECT_ID,
+      formName: "Ticket Cart Capture",
+    },
+  };
+
+  try {
+    postTrackingEvent(trackingPayload, {
+      customFields: {
+        [CART_FIELD.show]: { value: cart.showTitle, label: "Show Selected" },
+        [CART_FIELD.selection]: { value: selectionText, label: "Ticket Selection" },
+        [CART_FIELD.totalTickets]: { value: cart.totalTickets, label: "Total Tickets" },
+        [CART_FIELD.subtotal]: { value: cart.subtotal, label: "Cart Subtotal" },
+        [CART_FIELD.status]: { value: cart.status, label: "Cart Status" },
+      },
+    });
+  } catch {
+    /* tracking failures must never block checkout */
+  }
+}
+
+const formatMoney = (n: number) =>
+  `$${new Intl.NumberFormat("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;
