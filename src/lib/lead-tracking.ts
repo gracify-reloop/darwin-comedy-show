@@ -4,7 +4,7 @@
 // Stripe webhook; this reports the lead/contact to the CRM. UTM/click-id
 // attribution captured on first visit is folded into the payload so the
 // resulting Opportunity carries the campaign/source fields.
-import { getUtm } from "@/lib/utm";
+import { getUtm, type UtmParams } from "@/lib/utm";
 
 // trackingPayload.formData/formLabels are only for standard CRM field keys.
 // Non-standard/custom fields must go through customFields/fileFields/imageDataFields
@@ -18,6 +18,12 @@ type TrackingImageDataField = { dataUrl?: string; label: string };
 const TRACKING_ID = "tk_7f2198044dd84c679b6d0736fd172ae3";
 const LOCATION_ID = "R3WWfPdPV5R9V55l4OmR";
 const PROJECT_ID = "1792120337530491806";
+
+// Workflow webhook for abandoned-cart follow-up. Fired alongside the
+// external-tracking submission when the cart status is "Abandoned" so the
+// CRM workflow can trigger the follow-up sequence.
+const ABANDONED_CART_WEBHOOK =
+  "https://services.leadconnectorhq.com/hooks/R3WWfPdPV5R9V55l4OmR/webhook-trigger/3fc7316c-2e55-4538-9555-53f36b930da7";
 
 const postTrackingEvent = (
   trackingPayload: Record<string, unknown> & {
@@ -223,9 +229,64 @@ export function trackCartCapture(contact: LeadContact, cart: CartDetails): void 
         [CART_FIELD.status]: { value: cart.status, label: "Cart Status" },
       },
     });
+
+    // Fire the abandoned-cart workflow webhook so the follow-up sequence
+    // triggers. Only fires when the buyer closes the form without paying.
+    if (cart.status === "Abandoned") {
+      postAbandonedCartWebhook(contact, cart, utm);
+    }
   } catch {
     /* tracking failures must never block checkout */
   }
+}
+
+/**
+ * Post the abandoned cart to the CRM workflow webhook so the follow-up
+ * sequence can trigger. Fire-and-forget; never blocks checkout. Sends the
+ * contact details, cart contents, UTM/click-id attribution, and visit meta.
+ */
+function postAbandonedCartWebhook(contact: LeadContact, cart: CartDetails, utm: UtmParams): void {
+  if (typeof window === "undefined") return;
+
+  const parts = contact.name.trim().split(/\s+/);
+  const payload = {
+    contact: {
+      firstName: parts[0] ?? "",
+      lastName: parts.slice(1).join(" "),
+      email: contact.email.trim(),
+      phone: contact.phone.trim(),
+      address: contact.line1.trim(),
+      city: contact.city.trim(),
+      state: contact.state.trim(),
+      country: contact.country.trim(),
+      postalCode: contact.postcode.trim(),
+    },
+    cart: {
+      show: cart.showTitle,
+      selection: cart.lines.map((l) => `${l.qty} × ${l.name} (${formatMoney(l.price)})`).join("\n"),
+      totalTickets: cart.totalTickets,
+      subtotal: cart.subtotal,
+      status: cart.status,
+    },
+    utm,
+    meta: {
+      url: window.location.href,
+      title: document.title,
+      path: window.location.pathname,
+      timestamp: Date.now(),
+      userAgent: navigator.userAgent,
+      sessionId: getTrackingSessionId(),
+      locationId: LOCATION_ID,
+      projectId: PROJECT_ID,
+    },
+  };
+
+  fetch(ABANDONED_CART_WEBHOOK, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    keepalive: true,
+  }).catch(() => {});
 }
 
 const formatMoney = (n: number) =>
