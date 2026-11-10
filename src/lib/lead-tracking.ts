@@ -81,14 +81,41 @@ const postTrackingEvent = (
 
   body.append("event", JSON.stringify(eventPayload));
 
-  fetch("https://backend.leadconnectorhq.com/external-tracking/events", {
+  const endpoint = "https://backend.leadconnectorhq.com/external-tracking/events";
+  const utmKeys = [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+    "utm_term",
+    "fbclid",
+    "gclid",
+  ];
+  logApiSend("external-tracking", endpoint, {
+    formId: trackingPayload["formId"],
+    contactEmail: eventPayload.formData["email"],
+    cartStatus: eventPayload.formData[CART_FIELD.status] ?? "(none)",
+    customFields: Object.fromEntries(Object.entries(customFields).map(([k, v]) => [k, v.value])),
+    utm: Object.fromEntries(
+      utmKeys
+        .map((k) => [k, eventPayload.formData[k]])
+        .filter(([, v]) => typeof v === "string" && (v as string).length > 0),
+    ),
+  });
+
+  fetch(endpoint, {
     method: "POST",
     headers: {
       version: "2021-07-28",
     },
     body,
     keepalive: true,
-  }).catch(() => {}); // Fire-and-forget — don't block form ux
+  })
+    .then(async (res) => {
+      const text = await res.text().catch(() => "");
+      logApiResponse("external-tracking", endpoint, res.status, text);
+    })
+    .catch((err) => logApiError("external-tracking", endpoint, err)); // Fire-and-forget — don't block form ux
 };
 
 // Reuse the published site's analytics session (set by /__vibe/analytics.js) so the
@@ -281,13 +308,60 @@ function postAbandonedCartWebhook(contact: LeadContact, cart: CartDetails, utm: 
     },
   };
 
+  logApiSend("abandoned-cart-webhook", ABANDONED_CART_WEBHOOK, payload);
+
   fetch(ABANDONED_CART_WEBHOOK, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
     keepalive: true,
-  }).catch(() => {});
+  })
+    .then(async (res) => {
+      const text = await res.text().catch(() => "");
+      logApiResponse("abandoned-cart-webhook", ABANDONED_CART_WEBHOOK, res.status, text);
+    })
+    .catch((err) => logApiError("abandoned-cart-webhook", ABANDONED_CART_WEBHOOK, err));
 }
 
 const formatMoney = (n: number) =>
   `$${new Intl.NumberFormat("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;
+
+// ── API send logging ────────────────────────────────────────────────────────
+// Structured console logs for every tracking send so submissions can be
+// fact-checked against the CRM. Each send logs the request payload, the HTTP
+// response status + body, and any network error. Look for the 🔵/🟢/🔴
+// markers in the browser console (DevTools → Console) or the platform's
+// network-requests log.
+
+type LogSource = "external-tracking" | "abandoned-cart-webhook";
+
+const LOG_TAG = "[Speak Life Tracking]";
+
+function logApiSend(source: LogSource, endpoint: string, payload: unknown): void {
+  // eslint-disable-next-line no-console
+  console.log(`${LOG_TAG} 🔵 SEND (${source})`, {
+    endpoint,
+    timestamp: new Date().toISOString(),
+    payload,
+  });
+}
+
+function logApiResponse(source: LogSource, endpoint: string, status: number, body: string): void {
+  const ok = status >= 200 && status < 300;
+  // eslint-disable-next-line no-console
+  console[ok ? "log" : "warn"](`${LOG_TAG} ${ok ? "🟢 OK" : "🟡 NON-2xx"} (${source})`, {
+    endpoint,
+    status,
+    body: body.slice(0, 500),
+    timestamp: new Date().toISOString(),
+  });
+}
+
+function logApiError(source: LogSource, endpoint: string, err: unknown): void {
+  // eslint-disable-next-line no-console
+  console.error(`${LOG_TAG} 🔴 ERROR (${source})`, {
+    endpoint,
+    error: err instanceof Error ? err.message : String(err),
+    timestamp: new Date().toISOString(),
+  });
+}

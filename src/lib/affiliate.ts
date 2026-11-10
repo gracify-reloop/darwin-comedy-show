@@ -46,11 +46,28 @@ const flush = () => {
   if (!am || typeof am.trackLead !== "function") return;
   while (queue.length) {
     const lead = queue.shift()!;
+    // eslint-disable-next-line no-console
+    console.log("[Speak Life Tracking] 🔵 SEND (affiliate-trackLead)", {
+      endpoint: "window.affiliateManager.trackLead",
+      timestamp: new Date().toISOString(),
+      payload: { firstName: lead.firstName, lastName: lead.lastName, email: lead.email },
+    });
     try {
       am.trackLead({ ...lead }, () => {
-        /* lead captured */
+        // eslint-disable-next-line no-console
+        console.log("[Speak Life Tracking] 🟢 OK (affiliate-trackLead)", {
+          endpoint: "window.affiliateManager.trackLead",
+          timestamp: new Date().toISOString(),
+          email: lead.email,
+        });
       });
-    } catch {
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error("[Speak Life Tracking] 🔴 ERROR (affiliate-trackLead)", {
+        endpoint: "window.affiliateManager.trackLead",
+        error: err instanceof Error ? err.message : String(err),
+        timestamp: new Date().toISOString(),
+      });
       /* tracking failures must never block checkout */
     }
   }
