@@ -169,7 +169,7 @@ export interface CartDetails {
  * Fires when the Details step validates (status "Started") and again when
  * the modal is closed before payment completes (status "Abandoned").
  */
-export function trackCartCapture(contact: LeadContact, cart: CartDetails): void {
+export function trackCartCapture(contact: LeadContact, cart: CartDetails, useBeacon = false): void {
   if (typeof window === "undefined") return;
   const email = contact.email.trim();
   if (!email) return; // email is the contact match key
@@ -260,7 +260,7 @@ export function trackCartCapture(contact: LeadContact, cart: CartDetails): void 
     // Fire the abandoned-cart workflow webhook so the follow-up sequence
     // triggers. Only fires when the buyer closes the form without paying.
     if (cart.status === "Abandoned") {
-      postAbandonedCartWebhook(contact, cart, utm);
+      postAbandonedCartWebhook(contact, cart, utm, useBeacon);
     }
   } catch {
     /* tracking failures must never block checkout */
@@ -268,11 +268,27 @@ export function trackCartCapture(contact: LeadContact, cart: CartDetails): void 
 }
 
 /**
+ * Fire the abandoned-cart capture using sendBeacon for reliable delivery
+ * during page unload (tab close, navigation away, mobile app switch).
+ * Delegates to trackCartCapture with useBeacon=true so the webhook is
+ * sent via sendBeacon (with a fetch(keepalive) fallback) and the
+ * external-tracking event via fetch(keepalive). Fire-and-forget.
+ */
+export function trackAbandonedCartBeacon(contact: LeadContact, cart: CartDetails): void {
+  trackCartCapture(contact, cart, true);
+}
+
+/**
  * Post the abandoned cart to the CRM workflow webhook so the follow-up
  * sequence can trigger. Fire-and-forget; never blocks checkout. Sends the
  * contact details, cart contents, UTM/click-id attribution, and visit meta.
  */
-function postAbandonedCartWebhook(contact: LeadContact, cart: CartDetails, utm: UtmParams): void {
+function postAbandonedCartWebhook(
+  contact: LeadContact,
+  cart: CartDetails,
+  utm: UtmParams,
+  useBeacon = false,
+): void {
   if (typeof window === "undefined") return;
 
   const parts = contact.name.trim().split(/\s+/);
@@ -310,10 +326,26 @@ function postAbandonedCartWebhook(contact: LeadContact, cart: CartDetails, utm: 
 
   logApiSend("abandoned-cart-webhook", ABANDONED_CART_WEBHOOK, payload);
 
+  const json = JSON.stringify(payload);
+
+  // sendBeacon survives page unload (tab close, navigation, mobile app
+  // switch) reliably; fall back to fetch(keepalive) when unavailable.
+  if (useBeacon && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+    try {
+      const blob = new Blob([json], { type: "application/json" });
+      if (navigator.sendBeacon(ABANDONED_CART_WEBHOOK, blob)) {
+        logApiResponse("abandoned-cart-webhook", ABANDONED_CART_WEBHOOK, 200, "beacon queued");
+        return;
+      }
+    } catch (err) {
+      logApiError("abandoned-cart-webhook", ABANDONED_CART_WEBHOOK, err);
+    }
+  }
+
   fetch(ABANDONED_CART_WEBHOOK, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: json,
     keepalive: true,
   })
     .then(async (res) => {

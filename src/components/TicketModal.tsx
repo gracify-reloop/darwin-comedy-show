@@ -18,7 +18,7 @@ import {
   type OrderLine,
 } from "@/lib/checkout";
 import { trackLead } from "@/lib/affiliate";
-import { trackCartCapture, type CartDetails } from "@/lib/lead-tracking";
+import { trackCartCapture, trackAbandonedCartBeacon, type CartDetails } from "@/lib/lead-tracking";
 import { StepIndicator } from "@/components/ticket-modal/StepIndicator";
 import { ShowStep } from "@/components/ticket-modal/ShowStep";
 import { TicketsStep } from "@/components/ticket-modal/TicketsStep";
@@ -53,6 +53,15 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
   // True once a "Started" cart-capture event has been sent for this session, so
   // we don't duplicate it on every Details re-validation.
   const cartCapturedRef = useRef(false);
+  // Current step in a ref so the unload handler reads the latest value
+  // without re-registering the listener on every step change.
+  const stepRef = useRef<Step>(1);
+  // Latest contact + cart snapshot so the pagehide/visibilitychange handler
+  // always sends the current cart when the tab is closed mid-flow.
+  const contactRef = useRef<Contact>(EMPTY_CONTACT);
+  const cartSnapshotRef = useRef<CartDetails | null>(null);
+  // De-dupe: only one abandonment beacon fires per modal session.
+  const abandonedSentRef = useRef(false);
 
   const stdTicket = show ? tierTicket(show, "standard") : null;
   const vipTicket = show ? tierTicket(show, "vip") : null;
@@ -108,6 +117,71 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
     }
   }, [contact]);
 
+  // Keep refs in sync so the unload handler reads the latest values
+  // without re-registering the listener on every step change.
+  useEffect(() => {
+    stepRef.current = step;
+  }, [step]);
+
+  useEffect(() => {
+    contactRef.current = contact;
+  }, [contact]);
+
+  useEffect(() => {
+    if (!session || lines.length === 0) {
+      cartSnapshotRef.current = null;
+      return;
+    }
+    cartSnapshotRef.current = {
+      showTitle: session.title,
+      lines: lines.map((l) => ({ name: l.name, qty: l.qty, price: l.price })),
+      totalTickets,
+      subtotal,
+      status: "Started",
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session, selectionKey]);
+
+  // Fire abandoned-cart capture on page unload (tab close, navigation
+  // away) or when the tab becomes hidden (mobile app switch). The dialog's
+  // onOpenChange handler only fires when the dialog is explicitly closed;
+  // these listeners catch the case where the buyer closes the whole tab.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const fireAbandoned = () => {
+      if (abandonedSentRef.current) return;
+      if (paidRef.current) return;
+      if (!cartCapturedRef.current) return;
+      // Don't fire during redirect checkout (step 5) to avoid marking an
+      // in-progress Stripe redirect payment as abandoned.
+      if (stepRef.current >= 5) return;
+      const cart = cartSnapshotRef.current;
+      if (!cart) return;
+      const c = contactRef.current;
+      if (!c.email.trim()) return;
+      abandonedSentRef.current = true;
+      trackAbandonedCartBeacon(c, { ...cart, status: "Abandoned" });
+    };
+
+    const onPageHide = (e: Event) => {
+      // bfcache: the page may be restored — don't mark as abandoned.
+      if ((e as PageTransitionEvent).persisted) return;
+      fireAbandoned();
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") fireAbandoned();
+    };
+
+    window.addEventListener("pagehide", onPageHide);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.removeEventListener("pagehide", onPageHide);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [isOpen]);
+
   const advance = (n: Step) => {
     setStep(n);
     setMaxStep((m) => (n > m ? n : m));
@@ -136,6 +210,7 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
     }
     if (initializedRef.current) return;
     initializedRef.current = true;
+    abandonedSentRef.current = false;
 
     if (isCheckoutReturn()) {
       try {
@@ -243,7 +318,10 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
           // cart) and the purchase never completed.
           if (!paidRef.current && cartCapturedRef.current && contact.email.trim()) {
             const cart = buildCart("Abandoned");
-            if (cart) trackCartCapture(contact, cart);
+            if (cart) {
+              trackCartCapture(contact, cart);
+              abandonedSentRef.current = true;
+            }
           }
           cartCapturedRef.current = false;
           paidRef.current = false;
