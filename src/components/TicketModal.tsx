@@ -153,9 +153,12 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
       if (abandonedSentRef.current) return;
       if (paidRef.current) return;
       if (!cartCapturedRef.current) return;
-      // Don't fire during redirect checkout (step 5) to avoid marking an
-      // in-progress Stripe redirect payment as abandoned.
-      if (stepRef.current >= 5) return;
+      // Fire on every step — including the Pay step. A buyer who closes the
+      // tab while on the Pay step has genuinely abandoned the cart. A redirect
+      // payment that actually completes is reconciled server-side by the Stripe
+      // webhook (the Opportunity is marked paid), so a false-positive
+      // "Abandoned" here is self-correcting; the alternative is losing the
+      // abandoned-cart capture entirely (the previous behaviour).
       const cart = cartSnapshotRef.current;
       if (!cart) return;
       const c = contactRef.current;
