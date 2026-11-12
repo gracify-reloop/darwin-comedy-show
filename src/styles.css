@@ -105,22 +105,35 @@
   display: none !important;
 }
 
-/* Ensure form labels and text inside checkout have strong readable contrast and >= 12px font */
+/* Pay step: present the sealed checkout on a navy surface so the white
+   values and light labels read clearly, matching the site's dark sections. */
+.ghl-payment-checkout {
+  background-color: var(--brand-navy);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  color: #e2e8f0;
+}
+
+/* "Full name *" / "Email *" labels — light slate to match the
+   "We will send your receipt to this email." caption tone on navy. */
 .ghl-payment-checkout label,
 .ghl-payment-checkout .ghl-payment-checkout__label {
-  color: #1e293b !important;
+  color: #cbd5e1 !important;
   font-size: 0.8125rem !important; /* 13px */
   font-weight: 700 !important;
 }
 
+/* Entered values render white on the navy surface. */
 .ghl-payment-checkout input,
 .ghl-payment-checkout select {
   font-size: 0.875rem !important; /* 14px */
-  color: #0f172a !important;
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
 .ghl-payment-checkout ::placeholder {
-  color: #64748b !important; /* darker readable slate */
+  color: #94a3b8 !important; /* muted but visible on navy */
 }
 
 @layer base {

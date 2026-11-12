@@ -277,7 +277,7 @@ function PreviewTicketForm() {
           5,
           "Pay",
           session ? (
-            <PaymentStep selectionKey={selectionKey} />
+            <PaymentStep selectionKey={selectionKey} contact={contact} />
           ) : (
             <p className="text-sm text-slate-500">Select a show to populate payment.</p>
           ),

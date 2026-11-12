@@ -375,6 +375,7 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
           {step === 5 && session && (
             <PaymentStep
               selectionKey={selectionKey}
+              contact={contact}
               onPaid={() => {
                 paidRef.current = true;
               }}
