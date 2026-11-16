@@ -18,7 +18,6 @@ import { StepIndicator } from "@/components/ticket-modal/StepIndicator";
 import { ShowStep } from "@/components/ticket-modal/ShowStep";
 import { TicketsStep } from "@/components/ticket-modal/TicketsStep";
 import { DetailsStep } from "@/components/ticket-modal/DetailsStep";
-import { ReviewStep } from "@/components/ticket-modal/ReviewStep";
 import { PaymentStep } from "@/components/ticket-modal/PaymentStep";
 
 export const Route = createFileRoute("/preview-ticket-form")({
@@ -36,9 +35,9 @@ export const Route = createFileRoute("/preview-ticket-form")({
   component: PreviewTicketForm,
 });
 
-const STEP_LABELS = ["Show", "Tickets", "Details", "Review", "Pay"];
+const STEP_LABELS = ["Show", "Tickets", "Details", "Pay"];
 
-/** Demo contact so the Details/Review steps render populated. */
+/** Demo contact so the Details step renders populated. */
 const DEMO_CONTACT: Contact = {
   ...EMPTY_CONTACT,
   name: "Jane Doe",
@@ -129,10 +128,9 @@ function PreviewTicketForm() {
   );
 
   const renderFooter = (step: Step) => {
-    const continueLabel =
-      step === 3 ? "Review order" : step === 4 ? "Continue to payment" : "Continue";
+    const continueLabel = step === 3 ? "Continue to payment" : "Continue";
     const continueDisabled = (step === 1 && !show) || (step === 2 && totalTickets === 0);
-    if (step === 5) {
+    if (step === 4) {
       return (
         <div className="border-t border-slate-100 p-4 sm:px-7 flex items-center justify-between bg-white">
           <button
@@ -141,7 +139,7 @@ function PreviewTicketForm() {
             disabled
           >
             <ChevronLeft className="w-4 h-4" />
-            Back to review
+            Back to details
           </button>
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
             <Lock className="w-3.5 h-3.5 text-[#EE5D50]" />
@@ -216,11 +214,12 @@ function PreviewTicketForm() {
             A live, exact replica of every step of the Speak Life Comedy Fundraiser ticket form.
             These are the real step components — any future change to the form updates here
             automatically. The Show, Tickets and Details fields below are interactive; the Pay step
-            mounts the live checkout block reading the demo selection.
+            mounts the live checkout block reading the demo selection and shows the order summary
+            above the payment.
           </p>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white border border-slate-200 px-3 py-1.5 rounded-full">
             <Heart className="w-3.5 h-3.5 text-[#EE5D50] fill-[#EE5D50]" />
-            Reuses ShowStep · TicketsStep · DetailsStep · ReviewStep · PaymentStep
+            Reuses ShowStep · TicketsStep · DetailsStep · PaymentStep
           </div>
         </header>
 
@@ -257,31 +256,19 @@ function PreviewTicketForm() {
 
         {stepCard(
           4,
-          "Review",
+          "Pay",
           session ? (
-            <ReviewStep
+            <PaymentStep
+              selectionKey={selectionKey}
+              contact={contact}
               session={session}
               lines={lines}
               subtotal={subtotal}
-              contact={contact}
-              setContact={setContact}
-              showErrors={showErrors}
-              errors={errors}
             />
-          ) : (
-            <p className="text-sm text-slate-500">Select a show to populate the review.</p>
-          ),
-        )}
-
-        {stepCard(
-          5,
-          "Pay",
-          session ? (
-            <PaymentStep selectionKey={selectionKey} contact={contact} />
           ) : (
             <p className="text-sm text-slate-500">Select a show to populate payment.</p>
           ),
-          "live checkout block",
+          "live checkout block + order summary",
         )}
 
         <footer className="pt-4 text-center text-xs font-medium text-slate-500">

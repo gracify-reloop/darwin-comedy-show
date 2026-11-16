@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { TICKETS, SCHEDULE_SESSIONS } from "@/lib/event-data";
 import { isCheckoutReturn } from "@/integrations/payments";
-import { Ticket, ChevronRight, ChevronLeft, Lock } from "lucide-react";
+import { ChevronRight, ChevronLeft, Lock } from "lucide-react";
 import {
   SELECTION_KEY,
   CONTACT_KEY,
@@ -23,7 +23,6 @@ import { StepIndicator } from "@/components/ticket-modal/StepIndicator";
 import { ShowStep } from "@/components/ticket-modal/ShowStep";
 import { TicketsStep } from "@/components/ticket-modal/TicketsStep";
 import { DetailsStep } from "@/components/ticket-modal/DetailsStep";
-import { ReviewStep } from "@/components/ticket-modal/ReviewStep";
 import { PaymentStep } from "@/components/ticket-modal/PaymentStep";
 
 interface TicketModalProps {
@@ -32,7 +31,7 @@ interface TicketModalProps {
   initialTicketId?: string | null;
 }
 
-const STEP_LABELS = ["Show", "Tickets", "Details", "Review", "Pay"];
+const STEP_LABELS = ["Show", "Tickets", "Details", "Pay"];
 
 export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalProps) {
   const [step, setStep] = useState<Step>(1);
@@ -195,7 +194,6 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
     if (n >= 2 && !show) return false;
     if (n >= 3 && totalTickets === 0) return false;
     if (n >= 4 && !contactValid) return false;
-    if (n === 5 && maxStep < 5) return false;
     return true;
   };
 
@@ -233,7 +231,7 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
       } catch {
         /* ignore */
       }
-      advance(5);
+      advance(4);
     } else if (initialTicketId) {
       const t = TICKETS.find((x) => x.id === initialTicketId);
       if (t) {
@@ -294,21 +292,12 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
       advance(4);
       return;
     }
-    if (step === 4) {
-      const e = validateContact(contact);
-      setErrors(e);
-      setShowErrors(true);
-      if (Object.keys(e).length > 0) return;
-      advance(5);
-      return;
-    }
   };
 
   const goBack = () => setStep((s) => (s > 1 ? ((s - 1) as Step) : s));
 
   const continueDisabled = (step === 1 && !show) || (step === 2 && totalTickets === 0);
-  const continueLabel =
-    step === 3 ? "Review order" : step === 4 ? "Continue to payment" : "Continue";
+  const continueLabel = step === 3 ? "Continue to payment" : "Continue";
 
   return (
     <Dialog
@@ -362,20 +351,12 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
             />
           )}
           {step === 4 && session && (
-            <ReviewStep
-              session={session}
-              lines={lines}
-              subtotal={subtotal}
-              contact={contact}
-              setContact={setContact}
-              showErrors={showErrors}
-              errors={errors}
-            />
-          )}
-          {step === 5 && session && (
             <PaymentStep
               selectionKey={selectionKey}
               contact={contact}
+              session={session}
+              lines={lines}
+              subtotal={subtotal}
               onPaid={() => {
                 paidRef.current = true;
               }}
@@ -384,7 +365,7 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
         </div>
 
         {/* Footer nav */}
-        {step < 5 && (
+        {step < 4 && (
           <div className="border-t border-slate-100 p-4 sm:px-7 flex items-center justify-between bg-white">
             <button
               type="button"
@@ -413,7 +394,7 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
             </div>
           </div>
         )}
-        {step === 5 && (
+        {step === 4 && (
           <div className="border-t border-slate-100 p-4 sm:px-7 flex items-center justify-between bg-white">
             <button
               type="button"
@@ -421,7 +402,7 @@ export function TicketModal({ isOpen, onClose, initialTicketId }: TicketModalPro
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition"
             >
               <ChevronLeft className="w-4 h-4" />
-              Back to review
+              Back to details
             </button>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
               <Lock className="w-3.5 h-3.5 text-[#EE5D50]" />

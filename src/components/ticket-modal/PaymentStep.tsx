@@ -1,16 +1,27 @@
 import { useEffect, useRef } from "react";
 import { HeartHandshake } from "lucide-react";
 import { PaymentCheckoutBlock, type CheckoutOrder } from "@/integrations/payments";
-import { type Contact } from "@/lib/checkout";
+import { type Contact, type OrderLine, type ScheduleSession } from "@/lib/checkout";
 import { trackLead } from "@/lib/affiliate";
+import { OrderSummary } from "@/components/ticket-modal/OrderSummary";
 
 interface PaymentStepProps {
   selectionKey: string;
   contact: Contact;
+  session: ScheduleSession;
+  lines: OrderLine[];
+  subtotal: number;
   onPaid?: () => void;
 }
 
-export function PaymentStep({ selectionKey, contact, onPaid }: PaymentStepProps) {
+export function PaymentStep({
+  selectionKey,
+  contact,
+  session,
+  lines,
+  subtotal,
+  onPaid,
+}: PaymentStepProps) {
   const checkoutRef = useRef<HTMLDivElement | null>(null);
 
   // Re-report the lead using the buyer's real Stripe email/name once the order
@@ -82,8 +93,13 @@ export function PaymentStep({ selectionKey, contact, onPaid }: PaymentStepProps)
   }, [contact.name, contact.email, selectionKey]);
 
   return (
-    <div className="space-y-4">
-      <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700">Payment</p>
+    <div className="space-y-5">
+      <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+        Order Summary & Payment
+      </p>
+
+      {/* Order summary shown directly above the payment block. */}
+      <OrderSummary session={session} lines={lines} subtotal={subtotal} />
 
       {/* Sealed checkout — renders its own contact (name/email), coupon code
           field (which actually applies discounts), and payment card.

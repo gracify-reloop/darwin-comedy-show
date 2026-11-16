@@ -2,7 +2,7 @@ import { TICKETS, SCHEDULE_SESSIONS } from "@/lib/event-data";
 
 export type ShowId = "early" | "late";
 export type Tier = "standard" | "vip";
-export type Step = 1 | 2 | 3 | 4 | 5;
+export type Step = 1 | 2 | 3 | 4;
 
 export const SELECTION_KEY = "vibe.checkout.selection.v1";
 export const CONTACT_KEY = "vibe.checkout.contact.v1";
