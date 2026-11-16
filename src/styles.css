@@ -87,23 +87,27 @@
   color: transparent;
 }
 
-/* Hosted Checkout Styling: Single-column layout, hiding internal Order Summary, and placing Coupon code */
+/* Hosted Checkout Styling: single-column layout with the order summary
+   + built-in coupon field shown below the payment inputs. Hiding the
+   aside hides the coupon too (it lives inside the aside), so we show the
+   aside and lay it out full-width instead. */
 .ghl-payment-checkout .ghl-payment-checkout__shell {
   display: flex !important;
   flex-direction: column !important;
   gap: 1.25rem !important;
 }
 
+/* Single column: main (contact + card) and aside (coupon + order
+   totals) stack vertically, both full width. */
 .ghl-payment-checkout .ghl-payment-checkout__main {
   width: 100% !important;
   order: 1 !important;
 }
 
-/* Hide the duplicate order summary aside rendered inside the checkout block
-   (the Review step already shows the order summary). The built-in coupon
-   field is intentionally left visible so discount codes actually apply. */
 .ghl-payment-checkout .ghl-payment-checkout__aside {
-  display: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  order: 2 !important;
 }
 
 /* Pay step: present the sealed checkout on a navy surface so the white
@@ -115,8 +119,9 @@
   color: #e2e8f0;
 }
 
-/* "Full name *" / "Email *" labels — light slate to match the
-   "We will send your receipt to this email." caption tone on navy. */
+/* Labels (incl. "Full name *" / "Email *" and the coupon label) — light
+   slate to match the "We will send your receipt to this email." caption
+   tone on navy. */
 .ghl-payment-checkout label,
 .ghl-payment-checkout .ghl-payment-checkout__label {
   color: #cbd5e1 !important;
@@ -135,6 +140,33 @@
 
 .ghl-payment-checkout ::placeholder {
   color: #94a3b8 !important; /* muted but visible on navy */
+}
+
+/* Order-summary aside on navy: lift its surface to a lighter navy card
+   so the totals and coupon read clearly against the checkout background. */
+.ghl-payment-checkout .ghl-payment-checkout__aside {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 0.75rem !important;
+  padding: 1rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.ghl-payment-checkout .ghl-payment-checkout__aside,
+.ghl-payment-checkout .ghl-payment-checkout__aside * {
+  color: #e2e8f0 !important;
+}
+
+.ghl-payment-checkout .ghl-payment-checkout__aside input,
+.ghl-payment-checkout .ghl-payment-checkout__aside select {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.ghl-payment-checkout .ghl-payment-checkout__aside button {
+  background-color: var(--brand-coral) !important;
+  color: #ffffff !important;
+  border-color: var(--brand-coral) !important;
 }
 
 @layer base {
