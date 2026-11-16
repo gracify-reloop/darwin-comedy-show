@@ -99,9 +99,10 @@
   order: 1 !important;
 }
 
-/* Hide any duplicate order summary card, coupon field, or aside container rendered inside the checkout block at the bottom */
-.ghl-payment-checkout .ghl-payment-checkout__aside,
-.ghl-payment-checkout .ghl-payment-checkout__coupon {
+/* Hide the duplicate order summary aside rendered inside the checkout block
+   (the Review step already shows the order summary). The built-in coupon
+   field is intentionally left visible so discount codes actually apply. */
+.ghl-payment-checkout .ghl-payment-checkout__aside {
   display: none !important;
 }
 
