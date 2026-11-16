@@ -3,7 +3,6 @@ import { HeartHandshake } from "lucide-react";
 import { PaymentCheckoutBlock, type CheckoutOrder } from "@/integrations/payments";
 import { type Contact, type OrderLine, type ScheduleSession } from "@/lib/checkout";
 import { trackLead } from "@/lib/affiliate";
-import { OrderSummary } from "@/components/ticket-modal/OrderSummary";
 
 interface PaymentStepProps {
   selectionKey: string;
@@ -93,13 +92,9 @@ export function PaymentStep({
   }, [contact.name, contact.email, selectionKey]);
 
   return (
-    <div className="space-y-5">
-      <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
-        Order Summary & Payment
-      </p>
-
-      {/* Order summary shown directly above the payment block. */}
-      <OrderSummary session={session} lines={lines} subtotal={subtotal} />
+    <div className="space-y-4">
+      {/* Sealed checkout — renders its own aside (Order summary + Coupon code)
+          re-ordered to the top above the contact, card, and pay button. */}
 
       {/* Sealed checkout — renders its own contact (name/email), coupon code
           field (which actually applies discounts), and payment card.

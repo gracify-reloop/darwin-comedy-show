@@ -97,16 +97,16 @@
   gap: 1.25rem !important;
 }
 
-/* Single column: main (contact + card) and aside (coupon + order
-   totals) stack vertically, both full width. */
-.ghl-payment-checkout .ghl-payment-checkout__main {
-  width: 100% !important;
-  order: 1 !important;
-}
-
+/* Single column: aside (coupon + order totals) sits at the top (order: 1)
+   and main (contact, payment methods, card inputs, pay button) sits below (order: 2). */
 .ghl-payment-checkout .ghl-payment-checkout__aside {
   width: 100% !important;
   max-width: 100% !important;
+  order: 1 !important;
+}
+
+.ghl-payment-checkout .ghl-payment-checkout__main {
+  width: 100% !important;
   order: 2 !important;
 }
 

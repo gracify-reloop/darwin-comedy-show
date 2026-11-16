@@ -214,8 +214,8 @@ function PreviewTicketForm() {
             A live, exact replica of every step of the Speak Life Comedy Fundraiser ticket form.
             These are the real step components — any future change to the form updates here
             automatically. The Show, Tickets and Details fields below are interactive; the Pay step
-            mounts the live checkout block reading the demo selection and shows the order summary
-            above the payment.
+            mounts the live checkout block with its built-in order summary and coupon code
+            re-ordered to the top.
           </p>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white border border-slate-200 px-3 py-1.5 rounded-full">
             <Heart className="w-3.5 h-3.5 text-[#EE5D50] fill-[#EE5D50]" />
