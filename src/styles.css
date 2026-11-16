@@ -88,26 +88,46 @@
 }
 
 /* Hosted Checkout Styling: single-column layout with the order summary
-   + built-in coupon field shown below the payment inputs. Hiding the
-   aside hides the coupon too (it lives inside the aside), so we show the
-   aside and lay it out full-width instead. */
+   + built-in coupon field shown at the top.
+   Ensure aside and any inner containers are strictly static (not sticky or fixed),
+   so they never overlap payment fields when scrolling. */
 .ghl-payment-checkout .ghl-payment-checkout__shell {
   display: flex !important;
   flex-direction: column !important;
   gap: 1.25rem !important;
+  position: static !important;
 }
 
 /* Single column: aside (coupon + order totals) sits at the top (order: 1)
    and main (contact, payment methods, card inputs, pay button) sits below (order: 2). */
-.ghl-payment-checkout .ghl-payment-checkout__aside {
+.ghl-payment-checkout .ghl-payment-checkout__aside,
+.ghl-payment-checkout aside,
+.ghl-payment-checkout [class*="aside"],
+.ghl-payment-checkout [class*="summary"],
+.ghl-payment-checkout [class*="order-summary"] {
   width: 100% !important;
   max-width: 100% !important;
   order: 1 !important;
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  z-index: auto !important;
 }
 
-.ghl-payment-checkout .ghl-payment-checkout__main {
+.ghl-payment-checkout .ghl-payment-checkout__main,
+.ghl-payment-checkout main,
+.ghl-payment-checkout [class*="main"] {
   width: 100% !important;
   order: 2 !important;
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
 }
 
 /* Pay step: present the sealed checkout on a navy surface so the white
